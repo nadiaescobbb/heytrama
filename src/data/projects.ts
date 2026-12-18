@@ -1,4 +1,4 @@
-﻿export type Project = {
+export type Project = {
   slug: string;
   name: string;
   accent: string;
@@ -7,7 +7,6 @@
   tags: string[];
   image: string;
   demoUrl: string;
-  status: "maqueta" | "en-desarrollo" | "publicado";
 };
 
 export const projects: Project[] = [
@@ -20,8 +19,8 @@ export const projects: Project[] = [
     tags: ["Sitios web", "Web Apps", "Frontend", "MVPs"],
     image: "",
     demoUrl: "https://famvar.vercel.app/",
-    status: "en-desarrollo",
   },
+  
   {
     slug: "joyeria-cuore",
     name: "CUORE",
@@ -37,7 +36,6 @@ export const projects: Project[] = [
     ],
     image: "/assets/home-nav.png",
     demoUrl: "https://www.xn--joyerarelojeracuore-p1bi.com/",
-    status: "publicado",
   },
 ];
 

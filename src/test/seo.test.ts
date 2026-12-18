@@ -106,12 +106,15 @@ describe("setSeo", () => {
     ).toBe("HeyTrama");
   });
 
-  it("uses default image when none is provided", () => {
+  it("removes image meta tags when none is provided", () => {
     setSeo({ title: "X", description: "X" });
 
     expect(
-      document.querySelector('meta[property="og:image"]')?.getAttribute("content"),
-    ).toBe("https://www.heytrama.com/og-heytrama.jpg");
+      document.querySelector('meta[property="og:image"]'),
+    ).toBeNull();
+    expect(
+      document.querySelector('meta[name="twitter:image"]'),
+    ).toBeNull();
   });
 
   it("uses custom image when provided", () => {

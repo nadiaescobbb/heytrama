@@ -1,5 +1,4 @@
 const SITE_URL = "https://www.heytrama.com";
-const DEFAULT_IMAGE = `${SITE_URL}/og-heytrama.jpg`;
 
 type SeoInput = {
   title: string;
@@ -33,11 +32,15 @@ const setMeta = (
   element.setAttribute(attribute, value);
 };
 
+const removeMeta = (selector: string) => {
+  document.head.querySelector(selector)?.remove();
+};
+
 export const setSeo = ({
   title,
   description,
   path = "/",
-  image = DEFAULT_IMAGE,
+  image,
   imageAlt = "HeyTrama — Estrategia, diseño y desarrollo web.",
   ogDescription,
   noindex = false,
@@ -63,10 +66,17 @@ export const setSeo = ({
   setMeta('meta[property="og:url"]', "content", url);
   setMeta('meta[property="og:type"]', "content", "website");
   setMeta('meta[property="og:site_name"]', "content", "HeyTrama");
-  setMeta('meta[property="og:image"]', "content", image);
-  setMeta('meta[property="og:image:alt"]', "content", imageAlt);
-  setMeta('meta[name="twitter:card"]', "content", "summary_large_image");
+  if (image) {
+    setMeta('meta[property="og:image"]', "content", image);
+    setMeta('meta[property="og:image:alt"]', "content", imageAlt);
+    setMeta('meta[name="twitter:card"]', "content", "summary_large_image");
+    setMeta('meta[name="twitter:image"]', "content", image);
+  } else {
+    removeMeta('meta[property="og:image"]');
+    removeMeta('meta[property="og:image:alt"]');
+    removeMeta('meta[name="twitter:image"]');
+    setMeta('meta[name="twitter:card"]', "content", "summary");
+  }
   setMeta('meta[name="twitter:title"]', "content", title);
   setMeta('meta[name="twitter:description"]', "content", description);
-  setMeta('meta[name="twitter:image"]', "content", image);
 };
