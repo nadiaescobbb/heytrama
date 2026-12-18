@@ -74,6 +74,10 @@ export default function MascotaTrama({
     let last = 0
     let clock = 0
 
+    const isTouchDevice =
+      window.matchMedia('(hover: none), (pointer: coarse)').matches ||
+      window.matchMedia('(max-width: 767px)').matches
+
     const startsInIdle =
       disableIntroOnMobile &&
       window.matchMedia('(max-width: 767px)').matches
@@ -92,6 +96,9 @@ export default function MascotaTrama({
 
     let inside = false
     let aiming = false
+    let isTouchActive = false
+    let lastTouchAt = -10
+    let lastMobilePhase = -1
 
     let enteredAt = 0
     let lastMoveAt = 0
@@ -114,8 +121,6 @@ export default function MascotaTrama({
     }
 
     function onPointerMove(event: PointerEvent) {
-      if (event.pointerType === 'touch') return
-
       const svg = svgRef.current
       const trackEl = svg?.closest('.hero-start') ?? svg
       const box = trackEl?.getBoundingClientRect()
@@ -129,6 +134,26 @@ export default function MascotaTrama({
         event.clientX <= box.right &&
         event.clientY >= box.top &&
         event.clientY <= box.bottom
+
+      if (event.pointerType === 'touch') {
+        if (!isOver) return
+
+        isTouchActive = true
+        lastTouchAt = clock
+        pointer = { x: event.clientX, y: event.clientY }
+
+        if (!inside) {
+          inside = true
+          enteredAt = clock
+        }
+
+        lastMoveAt = clock
+        leftAt = null
+        setExpression('surpris')
+        return
+      }
+
+      isTouchActive = false
 
       if (!isOver) {
         if (inside) {
@@ -236,36 +261,75 @@ export default function MascotaTrama({
 
       // Interacción habilitada una vez terminada la entrada.
       if (orbitFinished) {
+        if (inside && isTouchActive && clock - lastTouchAt >= 2.0) {
+          inside = false
+          isTouchActive = false
+          pointer = null
+          aiming = false
+          leftAt = clock
+          setExpression('blase')
+        }
+
         if (inside) {
           const idleTime = clock - lastMoveAt
 
           if (idleTime >= IDLE_DELAY) {
             setExpression('colere')
           }
-        }
 
-        // No impresionada vuelve a sorprendida.
-        if (
-          !inside &&
-          leftAt !== null &&
-          clock - leftAt >= BLASE_DURATION
-        ) {
-          setExpression('surpris')
-          leftAt = null
-        }
+          aim()
+        } else if (isTouchDevice) {
+          const cycle = clock % 6.4
+          const phase = cycle < 2.6 ? 0 : cycle < 4.8 ? 1 : 2
 
-        aim()
+          if (phase !== lastMobilePhase) {
+            lastMobilePhase = phase
+
+            if (phase === 0) {
+              setExpression('surpris')
+              engine.setLook(
+                lookTarget({ nx: 0, ny: 0.2, tour: 1, pointer: false }),
+                clock,
+                TURN_TIME
+              )
+            } else if (phase === 1) {
+              setExpression('surpris')
+              engine.setLook(
+                lookTarget({ nx: 0.2, ny: 0.45, tour: 1, pointer: false }),
+                clock,
+                TURN_TIME
+              )
+            } else {
+              setExpression('blase')
+              engine.setLook(
+                lookTarget({ nx: -0.05, ny: -0.1, tour: 1, pointer: false }),
+                clock,
+                TURN_TIME
+              )
+            }
+          }
+        } else {
+          // No impresionada vuelve a sorprendida.
+          if (leftAt !== null && clock - leftAt >= BLASE_DURATION) {
+            setExpression('surpris')
+            leftAt = null
+          }
+
+          aim()
+        }
       }
 
       setFrame(engine.sample(clock))
     }
 
+    window.addEventListener('pointerdown', onPointerMove)
     window.addEventListener('pointermove', onPointerMove)
 
     raf = requestAnimationFrame(tick)
 
     return () => {
       cancelAnimationFrame(raf)
+      window.removeEventListener('pointerdown', onPointerMove)
       window.removeEventListener('pointermove', onPointerMove)
     }
   }, [disableIntroOnMobile, engine])

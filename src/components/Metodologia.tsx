@@ -124,8 +124,10 @@ export default function Metodologia() {
           gap: 8px;
           --puzzle-tab-size: 36px;
           --puzzle-tab-offset: -26px;
+          --puzzle-tab-clip: 9px;
           --puzzle-socket-size: 52px;
           --puzzle-socket-offset: -26px;
+          --puzzle-socket-clip: 25px;
         }
 
         .methodology-step-01 { grid-area: step-01; }
@@ -176,20 +178,20 @@ export default function Metodologia() {
         }
 
         .methodology-step-01 { padding-right: 56px; padding-bottom: 52px; }
-        .methodology-step-01::before { top: 50%; right: var(--puzzle-tab-offset); transform: translateY(-50%); clip-path: inset(-2px -2px -2px 9px); }
-        .methodology-step-01::after { right: 50%; bottom: var(--puzzle-socket-offset); transform: translateX(50%); clip-path: inset(-2px -2px 25px -2px); }
+        .methodology-step-01::before { top: 50%; right: var(--puzzle-tab-offset); transform: translateY(-50%); clip-path: inset(-2px -2px -2px var(--puzzle-tab-clip)); }
+        .methodology-step-01::after { right: 50%; bottom: var(--puzzle-socket-offset); transform: translateX(50%); clip-path: inset(-2px -2px var(--puzzle-socket-clip) -2px); }
 
         .methodology-step-02 { padding-bottom: 44px; padding-left: 56px; }
-        .methodology-step-02::before { bottom: var(--puzzle-tab-offset); left: 50%; transform: translateX(-50%); clip-path: inset(9px -2px -2px -2px); }
-        .methodology-step-02::after { top: 50%; left: var(--puzzle-socket-offset); transform: translateY(-50%); clip-path: inset(-2px -2px -2px 25px); }
+        .methodology-step-02::before { bottom: var(--puzzle-tab-offset); left: 50%; transform: translateX(-50%); clip-path: inset(var(--puzzle-tab-clip) -2px -2px -2px); }
+        .methodology-step-02::after { top: 50%; left: var(--puzzle-socket-offset); transform: translateY(-50%); clip-path: inset(-2px -2px -2px var(--puzzle-socket-clip)); }
 
         .methodology-step-03 { padding-top: 44px; padding-right: 56px; }
-        .methodology-step-03::before { top: var(--puzzle-tab-offset); left: 70%; transform: translateX(-50%); clip-path: inset(-2px -2px 9px -2px); }
-        .methodology-step-03::after { top: 50%; right: var(--puzzle-socket-offset); transform: translateY(-50%); clip-path: inset(-2px 25px -2px -2px); }
+        .methodology-step-03::before { top: var(--puzzle-tab-offset); left: 70%; transform: translateX(-50%); clip-path: inset(-2px -2px var(--puzzle-tab-clip) -2px); }
+        .methodology-step-03::after { top: 50%; right: var(--puzzle-socket-offset); transform: translateY(-50%); clip-path: inset(-2px var(--puzzle-socket-clip) -2px -2px); }
 
         .methodology-step-04 { padding-top: 52px; padding-left: 48px; }
-        .methodology-step-04::before { top: 50%; left: var(--puzzle-tab-offset); transform: translateY(-50%); clip-path: inset(-2px 9px -2px -2px); }
-        .methodology-step-04::after { top: var(--puzzle-socket-offset); left: 64.2857%; transform: translateX(-50%); clip-path: inset(25px -2px -2px -2px); }
+        .methodology-step-04::before { top: 50%; left: var(--puzzle-tab-offset); transform: translateY(-50%); clip-path: inset(-2px var(--puzzle-tab-clip) -2px -2px); }
+        .methodology-step-04::after { top: var(--puzzle-socket-offset); left: 64.2857%; transform: translateX(-50%); clip-path: inset(var(--puzzle-socket-clip) -2px -2px -2px); }
 
         @keyframes methodology-bento-enter {
           from {
@@ -202,27 +204,60 @@ export default function Metodologia() {
 
         @media (max-width: 767px) {
           .methodology-bento-grid {
-            min-height: 0;
-            grid-template-columns: minmax(0, 1fr);
-            grid-template-rows: auto;
-            grid-template-areas:
-              "step-01"
-              "step-02"
-              "step-03"
-              "step-04";
-            gap: 12px;
+            min-height: 410px;
+            grid-template-rows: repeat(2, minmax(200px, 1fr));
+            gap: 6px;
+            --puzzle-tab-size: 22px;
+            --puzzle-tab-offset: -16px;
+            --puzzle-tab-clip: 5px;
+            --puzzle-socket-size: 34px;
+            --puzzle-socket-offset: -18px;
+            --puzzle-socket-clip: 17px;
           }
 
           .methodology-bento-card {
-            min-height: 0;
-            border-radius: 16px;
-            padding: 24px 20px;
+            min-height: 200px;
+            border-radius: 14px;
+            padding: 16px 14px;
           }
 
-          .methodology-bento-card::before,
-          .methodology-bento-card::after {
-            display: none;
+          .methodology-card-inner {
+            gap: 12px;
           }
+
+          .methodology-bento-card h3 {
+            font-size: 16px;
+          }
+
+          .methodology-bento-card p {
+            font-size: 12px;
+            line-height: 1.45;
+          }
+
+          .methodology-step-01 { padding-right: 18px; padding-bottom: 24px; }
+          .methodology-step-02 { padding-bottom: 18px; padding-left: 22px; }
+          .methodology-step-03 { padding-top: 18px; padding-right: 22px; }
+          .methodology-step-04 { padding-top: 24px; padding-left: 18px; }
+        }
+
+        @media (min-width: 375px) and (max-width: 767px) {
+          .methodology-bento-card {
+            padding: 20px 18px;
+          }
+
+          .methodology-bento-card h3 {
+            font-size: 18px;
+          }
+
+          .methodology-bento-card p {
+            font-size: 13px;
+            line-height: 1.5;
+          }
+
+          .methodology-step-01 { padding-right: 22px; padding-bottom: 26px; }
+          .methodology-step-02 { padding-bottom: 20px; padding-left: 24px; }
+          .methodology-step-03 { padding-top: 20px; padding-right: 24px; }
+          .methodology-step-04 { padding-top: 26px; padding-left: 22px; }
         }
 
         @media (min-width: 768px) and (max-width: 1023px) {
