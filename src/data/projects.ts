@@ -4,6 +4,9 @@ export type Project = {
   accent: string;
   format: string;
   category: string;
+  description?: string;
+  ctaLabel?: string;
+  status?: "maqueta" | "en-desarrollo" | "publicado";
   tags: string[];
   image: string;
   demoUrl: string;
@@ -20,13 +23,12 @@ export const projects: Project[] = [
     image: "",
     demoUrl: "https://famvar.vercel.app/",
   },
-  
   {
     slug: "joyeria-cuore",
     name: "CUORE",
     accent: "UX/UI + Frontend",
     format: "Sitio web - Catálogo digital",
-    category:"Joyería y relojería",
+    category: "Joyería y relojería",
     tags: [
       "UX/UI",
       "Diseño web",
@@ -44,7 +46,10 @@ export const homeProjects: Project[] = projects
   .map((project) => ({
     ...project,
     accent: "",
-    format: "Sitio web y catálogo digital",
+    format: "Diseño y desarrollo web",
+    description:
+      "Un sitio web que organiza las distintas categorías del negocio, presenta sus productos y facilita las consultas de clientes.",
+    ctaLabel: "Ver proyecto",
   }));
 
 export const WHATSAPP_BASE = "https://wa.me/5493625142700";

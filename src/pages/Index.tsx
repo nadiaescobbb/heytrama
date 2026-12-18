@@ -7,30 +7,26 @@ import { ContactForm } from "@/components/ContactForm";
 import { homeProjects, waLink } from "@/data/projects";
 import Metodologia from "@/components/Metodologia";
 import { ServicesStack } from "@/components/ServicesStack";
-import { setSeo } from "@/lib/seo";
+import { buildStructuredData, ROUTE_SEO, setSeo } from "@/lib/seo";
 import { ProjectCard } from "@/components/ProjectCard";
 import MascotaTrama from "@/components/MascotaTrama";
 
 const FAQS = [
   {
-    q: "¿Qué tipo de proyectos hacen?",
-    body: "Diseñamos y desarrollamos sitios web, tiendas online, catálogos, aplicaciones y herramientas para negocios. También podemos ayudarte a definir y diseñar un proyecto antes de empezar a programarlo.",
+    q: "¿Qué tipo de proyectos desarrolla HeyTrama?",
+    body: "Diseñamos y desarrollamos sitios web, tiendas online, catálogos digitales, aplicaciones y software a medida.",
   },
   {
-    q: "¿Tengo que tener definida la idea?",
-    body: "No. Podés contarnos qué necesitás resolver, aunque todavía no sepas exactamente qué construir. Te ayudamos a ordenar la idea y definir por dónde empezar.",
+    q: "¿Tengo que tener mi proyecto definido?",
+    body: "No. Podemos ayudarte a ordenar la idea, identificar qué necesitás y definir el alcance antes de comenzar.",
   },
   {
-    q: "¿Ustedes diseñan y desarrollan?",
-    body: "Sí. Me encargo del diseño y del desarrollo del proyecto, desde la organización inicial hasta la programación. Si ya tenés un diseño, también puedo trabajar directamente sobre su implementación.",
+    q: "¿Puedo contratar solamente el diseño?",
+    body: "Sí. Podemos trabajar en la definición del proyecto, el diseño de interfaces y los prototipos sin que necesariamente continúe con el desarrollo.",
   },
   {
-    q: "¿Trabajan con empresas o también con emprendedores?",
-    body: "Trabajo con negocios, empresas, profesionales independientes y emprendimientos. Cada proyecto se organiza según lo que necesitás y el alcance que tenga.",
-  },
-  {
-    q: "¿Qué pasa si no sé cuánto cuesta mi proyecto?",
-    body: "Es normal no tener un presupuesto definido al principio. Primero necesito entender qué querés hacer y qué necesitás resolver. Después te envío una propuesta con el alcance, los tiempos y el precio para que puedas evaluarla antes de decidir.",
+    q: "¿Trabajan con negocios y profesionales?",
+    body: "Sí. Trabajamos con negocios, profesionales y organizaciones que necesitan desarrollar o mejorar una solución digital.",
   },
 ];
 
@@ -38,11 +34,12 @@ const Index = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
+    const seo = ROUTE_SEO["/"];
     setSeo({
-      title: "HeyTrama — Sitios web y software para negocios",
-      description:
-        "Diseñamos y programamos sitios web, tiendas online y sistemas a medida para negocios y profesionales de Argentina.",
-      path: "/",
+      title: seo.title,
+      description: seo.description,
+      path: seo.path,
+      jsonLd: buildStructuredData(seo),
     });
 
     const hash = window.location.hash.slice(1);
@@ -71,7 +68,7 @@ const Index = () => {
                   className="block animate-reading-text lg:whitespace-nowrap"
                   style={{ animationDelay: "0ms" }}
                 >
-                  primero entendemos
+                  Primero entendemos
                 </span>
                 <span
                   className="block animate-reading-text lg:whitespace-nowrap"
@@ -83,32 +80,35 @@ const Index = () => {
                   className="block animate-reading-text lg:whitespace-nowrap"
                   style={{ animationDelay: "40ms" }}
                 >
-                  después lo diseñamos
+                  Después lo diseñamos
                 </span>
                 <span
                   className="block animate-reading-text lg:whitespace-nowrap"
                   style={{ animationDelay: "60ms" }}
                 >
-                  y lo programamos.
+                  y lo desarrollamos.
                 </span>
               </h1>
 
               <div className="hero-copy-bottom">
                 <p className="mt-7 max-w-[448px] font-sans text-[14px] leading-relaxed text-muted [text-wrap:balance] sm:text-lg md:mt-8">
-                  Trabajamos con negocios y profesionales para definir, diseñar y
-                  desarrollar sitios web y herramientas digitales que respondan a
-                  lo que necesitan.
+                  En HeyTrama diseñamos y desarrollamos sitios web, aplicaciones
+                  y software para negocios y organizaciones. Cada proyecto
+                  comienza por entender qué necesitás resolver y definir la
+                  solución adecuada.
                 </p>
 
-                {/* CTAs: sin cambios */}
+                {/* CTAs */}
                 <div
                   className="flex flex-col items-start gap-5 pt-8 sm:flex-row sm:items-center sm:gap-8 sm:pt-10 animate-reading-text"
                   style={{ animationDelay: "80ms" }}
                 >
                   <a
                     href={waLink(
-                      "Hola, vi HeyTrama y quiero contarte sobre mi proyecto."
+                      "Hola, vi HeyTrama y quiero contarles sobre mi proyecto."
                     )}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="hero-primary-cta group px-7 py-4 text-[clamp(12px,3.8vw,14px)] sm:text-sm md:text-base"
                   >
                     <span>Contar mi proyecto</span>
@@ -156,10 +156,10 @@ const Index = () => {
           <div className="mb-12 flex flex-col gap-5 md:mb-16 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="font-mono text-micro font-medium uppercase tracking-[0.01em] text-[var(--heytrama-bone)]">
-                TRABAJO SELECCIONADO
+                PROYECTOS
               </p>
               <h2 className="mt-4 font-heading text-4xl font-normal tracking-tight text-[var(--heytrama-bone)] sm:text-5xl">
-                Proyectos
+                Trabajo realizado
               </h2>
             </div>
             <Link
@@ -308,8 +308,9 @@ const Index = () => {
                 Contanos qué necesitás resolver.
               </h2>
               <p className="mt-5 text-base leading-relaxed text-foreground/80">
-                Completá el formulario y me pondré en contacto para conocer
-                mejor tu proyecto.
+                Compartinos tu idea o el problema que querés solucionar.
+                Revisaremos la información para conocer mejor el proyecto y
+                definir cómo podemos ayudarte.
               </p>
             </div>
           </Reveal>

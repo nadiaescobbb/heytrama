@@ -5,7 +5,15 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.heytrama.com/proyectos</loc>
+    <loc>https://www.heytrama.com/diseno-desarrollo-web</loc>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.heytrama.com/software-aplicaciones</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.heytrama.com/proyectos</loc>
+    <priority>0.8</priority>
   </url>
 </urlset>

@@ -1,23 +1,36 @@
-
 import { useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import { waLink } from "@/data/projects";
 
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/tramapriv@gmail.com";
 
-// Opciones de servicios alineadas con ServicesStack.tsx
-const SERVICES_OPTIONS = [
-  "Sitios web y landing pages",
-  "Tiendas y catálogos online",
-  "Rediseño de sitios web",
-  "Programación de interfaces",
-  "Aplicaciones y herramientas internas",
-  "Productos digitales a medida",
-  "Definición de proyectos",
-  "Diseño de interfaces y prototipos",
-  "Mantenimiento y mejoras",
-  "No estoy seguro todavía",
-];
+const SERVICE_GROUPS = [
+  {
+    group: "Diseño y desarrollo web",
+    options: [
+      "Sitio web o landing page",
+      "Tienda o catálogo online",
+      "Rediseño o mejora de un sitio existente",
+      "Otro proyecto web",
+    ],
+  },
+  {
+    group: "Software y aplicaciones",
+    options: [
+      "Aplicación web",
+      "Sistema o herramienta interna",
+      "Software a medida",
+      "Plataforma educativa o producto interactivo",
+    ],
+  },
+  {
+    group: "Otros",
+    options: [
+      "Definición y diseño de un proyecto",
+      "No estoy seguro todavía",
+    ],
+  },
+] as const;
 
 const BUDGET_OPTIONS = [
   "Hasta USD 250",
@@ -101,7 +114,7 @@ export const ContactForm = () => {
   };
 
   const whatsappMessage = waLink(
-    `Hola Nadia, soy ${name.trim() || "[Tu Nombre]"} (${email.trim() || "[Email]"}). Quiero consultar sobre ${service || "[Servicio]"} con un presupuesto de ${budget || "[Presupuesto]"}. Detalle: ${message.trim() || "Sin detalle"}`
+    `Hola, soy ${name.trim() || "[Tu Nombre]"} (${email.trim() || "[Email]"}). Quiero consultar sobre ${service || "[Servicio]"} con un presupuesto de ${budget || "[Presupuesto]"}. Detalle: ${message.trim() || "Sin detalle"}`
   );
 
   if (sent) {
@@ -115,9 +128,9 @@ export const ContactForm = () => {
           <Check className="w-6 h-6" />
         </div>
 
-        <h4 className="font-heading text-2xl font-medium text-foreground">
+        <h3 className="font-heading text-2xl font-medium text-foreground">
           Recibimos tu consulta. Gracias por contarnos sobre tu proyecto.
-        </h4>
+        </h3>
       </div>
     );
   }
@@ -199,39 +212,48 @@ export const ContactForm = () => {
       </div>
 
       {/* Tipo de servicio */}
-      <fieldset className="space-y-3">
+      <fieldset className="space-y-5">
         <legend className="font-sans text-micro uppercase text-foreground font-medium">
           ¿Qué necesitás? *
         </legend>
 
-        <div className="flex flex-wrap gap-2">
-          {SERVICES_OPTIONS.map((item) => {
-            const isSelected = service === item;
+        <div className="space-y-4">
+          {SERVICE_GROUPS.map(({ group, options }) => (
+            <div key={group} className="space-y-2">
+              <p className="font-mono text-xs uppercase tracking-[0.04em] text-muted-foreground">
+                {group}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {options.map((item) => {
+                  const isSelected = service === item;
 
-            return (
-              <label key={item} className="cursor-pointer">
-                <input
-                  type="radio"
-                  name="service"
-                  value={item}
-                  checked={isSelected}
-                  onChange={() => setService(item)}
-                  required
-                  className="peer sr-only"
-                />
+                  return (
+                    <label key={item} className="cursor-pointer">
+                      <input
+                        type="radio"
+                        name="service"
+                        value={item}
+                        checked={isSelected}
+                        onChange={() => setService(item)}
+                        required
+                        className="peer sr-only"
+                      />
 
-                <span
-                  className={`inline-flex rounded-full border px-3.5 py-1.5 font-sans text-tag font-medium transition-all duration-300 ease-out peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground ${
-                    isSelected
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-background text-foreground hover:border-foreground hover:text-foreground"
-                  }`}
-                >
-                  {item}
-                </span>
-              </label>
-            );
-          })}
+                      <span
+                        className={`inline-flex rounded-full border px-3.5 py-1.5 font-sans text-tag font-medium transition-all duration-300 ease-out peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground ${
+                          isSelected
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border bg-background text-foreground hover:border-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {item}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </fieldset>
 
@@ -295,7 +317,7 @@ export const ContactForm = () => {
           required
           minLength={10}
           maxLength={2000}
-          placeholder="Contame qué hace tu negocio, qué proyecto tenés en mente o qué te gustaría mejorar. No hace falta que tengas todo definido."
+          placeholder="Contanos qué hace tu negocio u organización, qué proyecto tenés en mente o qué te gustaría mejorar. No hace falta que tengas todo definido."
           className="w-full resize-none rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
         />
 
@@ -326,17 +348,24 @@ export const ContactForm = () => {
         </div>
       )}
 
-      {/* Botón de envío */}
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        aria-busy={isSubmitting}
-        className="btn-primary-trama group w-full justify-center px-5 py-3.5 font-sans text-btn font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        <span>
-          {isSubmitting ? "Enviando..." : "Enviar mi proyecto"}
-        </span>
-      </button>
+      <div className="space-y-3">
+        {/* Botón de envío */}
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          aria-busy={isSubmitting}
+          className="btn-primary-trama group w-full justify-center px-5 py-3.5 font-sans text-btn font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <span>
+            {isSubmitting ? "Enviando..." : "Enviar consulta"}
+          </span>
+        </button>
+
+        <p className="text-xs leading-relaxed text-muted-foreground font-sans">
+          La información enviada se utiliza únicamente para responder tu consulta
+          y evaluar el proyecto.
+        </p>
+      </div>
     </form>
   );
 };

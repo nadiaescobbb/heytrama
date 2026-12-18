@@ -144,13 +144,13 @@ export const ProjectCard = ({
 
         <div className="flex justify-between gap-4 pt-2">
           <div>
-            <h2
+            <h3
               className={`font-heading text-2xl font-normal tracking-tight transition-opacity duration-200 group-hover:opacity-80 group-focus-visible:opacity-80 ${
                 isLight ? "text-foreground" : "text-background"
               }`}
             >
               {project.name}
-            </h2>
+            </h3>
 
             {project.accent && (
               <span
@@ -159,6 +159,26 @@ export const ProjectCard = ({
                 }`}
               >
                 {project.accent}
+              </span>
+            )}
+
+            {project.description && (
+              <p
+                className={`mt-3 max-w-xl font-sans text-sm leading-relaxed md:text-base ${
+                  isLight ? "text-muted" : "text-background/75"
+                }`}
+              >
+                {project.description}
+              </p>
+            )}
+
+            {project.ctaLabel && (
+              <span
+                className={`mt-4 inline-flex items-center gap-1.5 font-sans text-sm font-medium underline underline-offset-4 ${
+                  isLight ? "text-foreground" : "text-background"
+                }`}
+              >
+                {project.ctaLabel}
               </span>
             )}
           </div>

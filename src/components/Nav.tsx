@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { label: "Preguntas", to: "/#preguntas", isHash: true },
 ] as const;
 
-const WHATSAPP_MESSAGE = "Hola, vi HeyTrama y quiero contarte sobre mi proyecto.";
+const WHATSAPP_MESSAGE = "Hola, vi HeyTrama y quiero contarles sobre mi proyecto.";
 const navPillBase = "rounded-full backdrop-blur-md border transition-colors";
 
 interface NavProps {

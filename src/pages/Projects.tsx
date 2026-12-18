@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, useReducedMotion } from "motion/react";
+import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { projects, waLink } from "@/data/projects";
-import { setSeo } from "@/lib/seo";
+import { buildStructuredData, ROUTE_SEO, setSeo } from "@/lib/seo";
 
 const CATEGORIES = [
   "TODOS",
@@ -21,11 +22,12 @@ export default function Projects() {
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
+    const seo = ROUTE_SEO["/proyectos"];
     setSeo({
-      title: "Proyectos — HeyTrama | Productos Digitales y Software",
-      description:
-        "Explorá nuestro portafolio de sitios web, e-commerce y aplicaciones digitales diseñadas y construidas para marcas reales.",
-      path: "/proyectos",
+      title: seo.title,
+      description: seo.description,
+      path: seo.path,
+      jsonLd: buildStructuredData(seo),
     });
   }, []);
 
@@ -152,7 +154,7 @@ export default function Projects() {
       </section>
 
       {/* Cierre y contacto */}
-      <section className="relative flex min-h-[70vh] flex-col items-center justify-center overflow-hidden bg-foreground px-6 py-24 pb-32 md:py-32">
+      <section className="relative flex min-h-[60vh] flex-col items-center justify-center overflow-hidden bg-foreground px-6 py-24 md:py-32">
         <div className="relative z-10 flex max-w-5xl flex-col items-center text-center">
           <h2 className="font-heading text-[clamp(3rem,8vw,7rem)] font-normal leading-[0.9] tracking-tighter text-white">
             ¿Tenés una idea que
@@ -163,35 +165,22 @@ export default function Projects() {
           </h2>
 
           <p className="mt-8 max-w-2xl text-[15px] md:text-sm leading-[1.6] tracking-normal text-white/70 md:text-lg">
-            Diseñamos y construimos productos digitales que funcionan.
-            Contanos tu proyecto.
+            Diseñamos y desarrollamos sitios web, aplicaciones y software a
+            medida. Contanos tu proyecto.
           </p>
 
           <a
-            href={waLink("Hola, quiero contarles sobre mi proyecto.")}
+            href={waLink("Hola, vi HeyTrama y quiero contarles sobre mi proyecto.")}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-10 inline-flex items-center gap-2 rounded-full border border-white bg-white px-8 py-4 text-[15px] md:text-sm font-medium uppercase tracking-[0.01em] text-black transition-colors duration-200 hover:bg-black hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background"
           >
-            <span>HABLEMOS</span>
+            <span>Hablemos</span>
           </a>
         </div>
-
-        <div className="absolute bottom-0 left-0 right-0 flex flex-col items-start justify-between gap-2 px-6 py-5 text-[15px] md:flex-row md:items-center md:px-12 md:text-sm uppercase tracking-[0.01em] text-white/70">
-          <span>
-            © {new Date().getFullYear()} HeyTrama. Todos los derechos
-            reservados.
-          </span>
-
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="shrink-0 transition-colors hover:text-white/60"
-          >
-            Argentina — Scroll top
-          </button>
-        </div>
       </section>
+
+      <Footer showIntro={false} />
     </div>
   );
 }
