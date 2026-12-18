@@ -5,25 +5,25 @@ const steps = [
   {
     name: "Entender",
     description:
-      "Conversamos sobre tu negocio, qué necesitás resolver y a quién querés llegar. Antes de pensar en una solución, entendemos el problema.",
+      "Conocemos tu negocio, el problema y qué necesitás conseguir.",
     layout: "methodology-step-01",
   },
   {
     name: "Estructurar",
     description:
-      "Definimos qué tiene que incluir el proyecto, cómo se va a organizar y qué funciones necesita. Así sabemos qué vamos a construir antes de empezar.",
+      "Definimos el alcance, las funcionalidades y cómo se organizará el proyecto.",
     layout: "methodology-step-02",
   },
   {
     name: "Diseñar",
     description:
-      "Diseñamos las pantallas, organizamos la información y definimos cómo se va a usar. Cada decisión visual responde a lo que necesita el proyecto.",
+      "Trabajamos sobre la estructura, las interfaces y la experiencia de uso.",
     layout: "methodology-step-03",
   },
   {
-    name: "Construir",
+    name: "Desarrollar",
     description:
-      "Programamos el proyecto, conectamos lo que necesita y comprobamos que funcione correctamente. Después lo publicamos para que puedas empezar a usarlo.",
+      "Programamos, integramos y comprobamos que todo funcione antes de publicar o entregar.",
     layout: "methodology-step-04",
   },
 ] as const;
@@ -67,15 +67,17 @@ export default function Metodologia() {
       className="bg-[var(--heytrama-bone)] py-24 heytrama-visual-scope"
       aria-labelledby="process-heading"
     >
-      <h2 id="process-heading" className="sr-only">
-        Proceso de trabajo
-      </h2>
-
       <div className="container-trama">
-        <header className="mb-6 md:mb-8">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.01em] text-[#111111]">
-            Cómo trabajamos
+        <header className="mb-10 md:mb-12 max-w-2xl">
+          <p className="font-mono text-micro font-medium uppercase tracking-[0.01em] text-[var(--heytrama-charcoal)]">
+            Proceso de trabajo
           </p>
+          <h2
+            id="process-heading"
+            className="h-section mt-4 font-normal text-foreground"
+          >
+            De la necesidad a una solución funcionando.
+          </h2>
         </header>
 
         <div

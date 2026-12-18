@@ -31,7 +31,6 @@ export const Footer = ({
   };
 
   return (
-    /* Footer completo de HeyTrama en ambiente oscuro tokenizado con bg-foreground con letras blancas y marca en mayúsculas */
     <footer
       className={`${editorialHome ? "heytrama-visual-scope bg-[var(--heytrama-charcoal)] text-[var(--heytrama-bone)]" : "bg-[#050505] text-white"} pt-20 md:pt-28 pb-12 overflow-hidden`}
     >
@@ -42,11 +41,14 @@ export const Footer = ({
         </Link>
         {showIntro && (
           editorialHome ? (
-            <div className="max-w-3xl pb-16 md:pb-24">
+            <div className="max-w-3xl space-y-3 pb-16 md:pb-24">
+              <p className="font-mono text-micro uppercase tracking-[0.01em] text-white/70">
+                Diseño y desarrollo web y software.
+              </p>
               <p className="font-sans text-lg leading-relaxed text-white/80">
-                Un estudio independiente de diseño y desarrollo web. Trabajo
-                directamente con vos para entender qué necesitás, diseñar una
-                solución y convertirla en un proyecto funcionando.
+                Diseñamos y desarrollamos soluciones digitales a partir de
+                necesidades concretas. Cada proyecto comienza por entender el
+                problema y definir cómo resolverlo.
               </p>
             </div>
           ) : (
@@ -67,17 +69,19 @@ export const Footer = ({
               </div>
               <div className="col-span-12 space-y-4 lg:col-span-5 lg:pt-4">
                 <span className="block font-mono text-[15px] font-medium uppercase tracking-[0.01em] text-white/70 md:text-sm">
-                  Estudio de producto y software
+                  Diseño y desarrollo web y software.
                 </span>
                 <p className="max-w-md font-sans text-[15px] font-normal leading-relaxed text-white/80 sm:text-base">
-                  Diseñamos y desarrollamos aplicaciones, plataformas y software a medida para convertir ideas y necesidades de negocio en productos digitales que funcionan.
+                  Diseñamos y desarrollamos soluciones digitales a partir de
+                  necesidades concretas. Cada proyecto comienza por entender el
+                  problema y definir cómo resolverlo.
                 </p>
               </div>
             </div>
           )
         )}
 
-        {/* Bloque Medio: Navegación organizada en 4 columnas en texto blanco */}
+        {/* Bloque Medio: Navegación organizada en 4 columnas */}
         <div className="grid grid-cols-12 gap-8 lg:gap-10 py-16 md:py-20 border-b border-white/10 font-sans">
           {/* Columna 1: Navegación */}
           <div className="col-span-6 sm:col-span-3 space-y-4">
@@ -124,27 +128,27 @@ export const Footer = ({
             </ul>
           </div>
 
-          {/* Columna 2: Servicios (Alineados exactamente con los 5 servicios canónicos del estudio) */}
+          {/* Columna 2: Servicios */}
           <div className="col-span-6 sm:col-span-3 space-y-4">
             <span className="font-mono text-micro font-medium text-white/70 block">
               Servicios
             </span>
             <ul className="space-y-2.5 text-[15px] leading-relaxed font-medium text-white/80 md:text-base">
-              {editorialHome ? (
-                <>
-                  <li>Presencia Web y Consultas de Clientes</li>
-                  <li>Productos Digitales y Sistemas a Medida</li>
-                  <li>Definición y Diseño previo al desarrollo</li>
-                </>
-              ) : (
-                <>
-                  <li>Sitios web y landing pages</li>
-                  <li>Rediseño de sitios</li>
-                  <li>Programación de interfaces</li>
-                  <li>Apps, catálogos y herramientas internas</li>
-                  <li>Estrategia y MVP</li>
-                </>
-              )}
+              <li>
+                <Link to="/diseno-desarrollo-web" className="text-white/90 hover:text-white transition-colors">
+                  Diseño y desarrollo web
+                </Link>
+              </li>
+              <li>
+                <Link to="/software-aplicaciones" className="text-white/90 hover:text-white transition-colors">
+                  Software y aplicaciones
+                </Link>
+              </li>
+              <li>
+                <Link to="/proyectos" className="text-white/90 hover:text-white transition-colors">
+                  Trabajo realizado
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -160,7 +164,7 @@ export const Footer = ({
                 </a>
               </li>
               <li>
-                <a href={waLink("Hola, vi HeyTrama y quiero contarte sobre mi proyecto.")} target="_blank" rel="noopener noreferrer" className="text-white/90 hover:text-white transition-colors">
+                <a href={waLink("Hola, vi HeyTrama y quiero contarles sobre mi proyecto.")} target="_blank" rel="noopener noreferrer" className="text-white/90 hover:text-white transition-colors">
                   WhatsApp: +54 9 362 514-2700
                 </a>
               </li>

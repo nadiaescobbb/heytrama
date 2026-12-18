@@ -4,7 +4,7 @@ import { waLink } from "@/data/projects";
 export function FloatingWhatsApp() {
   return (
     <a
-      href={waLink("Hola, quiero conversar sobre un proyecto web.")}
+      href={waLink("Hola, quiero conversar sobre un proyecto.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"

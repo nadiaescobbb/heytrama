@@ -29,12 +29,12 @@ describe("ContactForm", () => {
     fireEvent.change(screen.getByLabelText("Email de contacto *"), {
       target: { value: "nadia@example.com" },
     });
-    fireEvent.click(screen.getByLabelText("Sitios web y landing pages"));
+    fireEvent.click(screen.getByLabelText("Sitio web o landing page"));
     fireEvent.change(screen.getByLabelText("¿Qué necesitás resolver? *"), {
       target: { value: "Necesito presentar mi negocio en internet." },
     });
 
-    const form = screen.getByRole("button", { name: "Enviar mi proyecto" }).closest("form");
+    const form = screen.getByRole("button", { name: "Enviar consulta" }).closest("form");
 
     if (!form) {
       throw new Error("Contact form was not rendered");
@@ -51,7 +51,7 @@ describe("ContactForm", () => {
     const request = fetchMock.mock.calls[0]?.[1];
     expect(request).toBeDefined();
     expect(JSON.parse(String(request?.body))).toMatchObject({
-      service: "Sitios web y landing pages",
+      service: "Sitio web o landing page",
       budget: "",
     });
   }, 10000);
@@ -62,7 +62,7 @@ describe("ContactForm", () => {
     fireEvent.change(screen.getByLabelText("¿Qué necesitás resolver? *"), {
       target: { value: "Muy corto" },
     });
-    const form = screen.getByRole("button", { name: "Enviar mi proyecto" }).closest("form");
+    const form = screen.getByRole("button", { name: "Enviar consulta" }).closest("form");
 
     if (!form) {
       throw new Error("Contact form was not rendered");

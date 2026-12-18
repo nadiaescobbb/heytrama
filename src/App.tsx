@@ -4,8 +4,10 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
 import ScrollToTop from "./components/ScrollToTop";
 import Index from "./pages/Index";
+import Projects from "./pages/Projects";
+import SoftwareApplications from "./pages/SoftwareApplications";
+import WebDesignDevelopment from "./pages/WebDesignDevelopment";
 
-const Projects = lazy(() => import("./pages/Projects"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const MascotaPreview = lazy(() => import("./pages/MascotaPreview"));
 
@@ -53,6 +55,8 @@ const App = () => (
     <Suspense fallback={loadingFallback}>
       <Routes>
         <Route path="/" element={<Index />} />
+        <Route path="/diseno-desarrollo-web" element={<WebDesignDevelopment />} />
+        <Route path="/software-aplicaciones" element={<SoftwareApplications />} />
         <Route path="/proyectos" element={<Projects />} />
         <Route path="*" element={<NotFound />} />
 

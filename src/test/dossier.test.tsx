@@ -26,4 +26,34 @@ describe("App routes", () => {
       ),
     );
   });
+
+  it("renders Diseño y desarrollo web page", async () => {
+    render(
+      <MemoryRouter initialEntries={["/diseno-desarrollo-web"]}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: /Sitios web claros para presentar tu negocio/i,
+      })
+    ).toBeInTheDocument();
+  });
+
+  it("renders Software y aplicaciones page", async () => {
+    render(
+      <MemoryRouter initialEntries={["/software-aplicaciones"]}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: /Aplicaciones web y software a medida/i,
+      })
+    ).toBeInTheDocument();
+  });
 });
