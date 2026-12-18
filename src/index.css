@@ -1,4 +1,4 @@
-﻿@font-face {
+@font-face {
   font-family: 'Fraunces';
   src: url('/fonts/Fraunces-Variable.woff2') format('woff2');
   font-weight: 100 900;
@@ -298,7 +298,7 @@ html {
      ======================================================= */
 
   .hero-start {
-    overflow-x: hidden;
+    overflow-x: clip;
     background: hsl(var(--background));
   }
 
@@ -365,17 +365,34 @@ html {
   }
 
   @media (min-width: 1024px) {
+    section.hero-start {
+      padding-top: 8.5rem;
+      padding-bottom: 4rem;
+    }
+
     .hero-content-layout {
       grid-template-columns: minmax(0, 1fr);
     }
 
     .hm-host {
-      --hm-size: clamp(720px, 65.625vw, 840px);
+      --hm-size: clamp(760px, 60vw, 1140px);
 
       position: absolute;
       top: 50%;
       right: 0;
-      transform: translate(28%, -46%);
+      transform: translate(28%, -50%);
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1440px) and (max-height: 820px) {
+    section.hero-start {
+      padding-top: 9rem;
+    }
+
+    .hm-host {
+      --hm-size: clamp(580px, 55vw, 760px);
+      top: 53%;
+      transform: translate(28%, -50%);
     }
   }
 
@@ -384,8 +401,6 @@ html {
      ======================================================= */
 
   .nav-menu-pill {
-    position: fixed;
-    top: 18px;
     z-index: 100;
     display: flex;
     align-items: center;
@@ -573,6 +588,7 @@ html {
       width: 100%;
       height: 100%;
       overflow: visible;
+      filter: drop-shadow(0 10px 24px hsl(0 0% 0% / 0.12));
       pointer-events: none;
     }
 
@@ -647,7 +663,7 @@ html {
      RESPONSIVE LAYOUT
      ======================================================= */
 
-  @media (max-width: 980px) {
+  @media (max-width: 1023px) {
     .container-trama {
       padding-right: 24px;
       padding-left: 24px;
@@ -659,7 +675,10 @@ html {
 
     .nav-menu-pill {
       max-width: none;
+      height: 42px;
+      min-height: 42px;
       gap: 6px;
+      padding: 0 2px;
     }
 
     .nav-menu-cta {
@@ -803,6 +822,33 @@ html {
     .hero-primary-cta,
     .btn-primary-trama {
       font-size: 15px;
+    }
+  }
+
+  @media (max-width: 374px) {
+    .hero-copy-bottom p {
+      max-width: 168px;
+      font-size: 15px;
+      line-height: 24px;
+    }
+
+    .hero-copy-bottom > div {
+      row-gap: 14px;
+      column-gap: 20px;
+    }
+
+    .hero-start .hm-host {
+      --hm-size: clamp(220px, 70vw, 290px);
+      top: 52%;
+      transform: translate(46%, -50%);
+    }
+  }
+
+  @media (min-width: 375px) and (max-width: 479px) {
+    .hero-start .hm-host {
+      --hm-size: clamp(320px, 84vw, 390px);
+      top: 50%;
+      transform: translate(36%, -50%);
     }
   }
 }

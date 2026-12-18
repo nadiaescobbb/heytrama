@@ -34,7 +34,13 @@ export default function Metodologia() {
   useEffect(() => {
     const grid = gridRef.current;
 
-    if (!grid || !("IntersectionObserver" in window)) return;
+    if (!grid) return;
+
+    const items = grid.querySelectorAll<HTMLElement>("[data-bento-reveal]");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -48,7 +54,7 @@ export default function Metodologia() {
       { threshold: 0.12 },
     );
 
-    grid.querySelectorAll<HTMLElement>("[data-bento-reveal]").forEach((item) => {
+    items.forEach((item) => {
       observer.observe(item);
     });
 
@@ -81,15 +87,25 @@ export default function Metodologia() {
               key={step.name}
               data-bento-reveal
               style={{ "--stagger": `${index * 80}ms` } as CSSProperties}
-              className={`methodology-bento-card ${step.layout} flex min-w-0 flex-col justify-between gap-6 bg-[var(--heytrama-neutral-100)]`}
+              className={`methodology-bento-card ${step.layout} flex min-w-0 flex-col bg-[var(--heytrama-neutral-100)]`}
             >
-              <h3 className="font-heading text-xl font-medium leading-tight text-[#111111] md:text-2xl">
-                {step.name}
-              </h3>
+              <div className="methodology-card-inner flex flex-1 flex-col justify-between gap-8">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="font-heading text-xl font-medium leading-tight tracking-[-0.015em] text-[#111111] md:text-2xl">
+                    {step.name}
+                  </h3>
+                  <span
+                    className="font-mono text-xs tabular-nums tracking-[0.04em] text-[#111111]/40"
+                    aria-hidden="true"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
 
-              <p className="max-w-prose font-sans text-sm leading-relaxed text-[#111111]/75 md:text-base">
-                {step.description}
-              </p>
+                <p className="max-w-[42ch] font-sans text-sm leading-relaxed text-[#111111]/75 md:text-base">
+                  {step.description}
+                </p>
+              </div>
             </article>
           ))}
         </div>
@@ -97,16 +113,19 @@ export default function Metodologia() {
 
       <style>{`
         .methodology-bento-grid {
+          isolation: isolate;
           grid-template-areas:
             "step-01 step-01 step-01 step-01 step-01 step-01 step-01 step-02 step-02 step-02 step-02 step-02"
             "step-03 step-03 step-03 step-03 step-03 step-04 step-04 step-04 step-04 step-04 step-04 step-04";
           display: grid;
-          min-height: 548px;
+          min-height: 516px;
           grid-template-columns: repeat(12, minmax(0, 1fr));
-          grid-template-rows: repeat(2, minmax(270px, 1fr));
+          grid-template-rows: repeat(2, minmax(254px, 1fr));
           gap: 8px;
           --puzzle-tab-size: 36px;
-          --puzzle-tab-offset: -22px;
+          --puzzle-tab-offset: -26px;
+          --puzzle-socket-size: 52px;
+          --puzzle-socket-offset: -26px;
         }
 
         .methodology-step-01 { grid-area: step-01; }
@@ -116,19 +135,25 @@ export default function Metodologia() {
 
         .methodology-bento-card {
           position: relative;
-          min-height: 270px;
+          min-height: 254px;
           overflow: visible;
           border: 1px solid var(--heytrama-neutral-200);
           border-radius: 20px;
-          padding: 48px;
-          opacity: 1;
+          padding: 40px 44px;
+        }
+
+        .methodology-card-inner {
+          opacity: 0;
+        }
+
+        .methodology-bento-card.is-visible .methodology-card-inner {
+          animation: methodology-bento-enter 420ms var(--ease-standard, ease) both;
+          animation-delay: var(--stagger, 0ms);
         }
 
         .methodology-bento-card::before,
         .methodology-bento-card::after {
           position: absolute;
-          width: var(--puzzle-tab-size);
-          height: var(--puzzle-tab-size);
           border-radius: 50%;
           border: 1px solid var(--heytrama-neutral-200);
           box-sizing: border-box;
@@ -138,34 +163,33 @@ export default function Metodologia() {
 
         .methodology-bento-card::before {
           z-index: 3;
+          width: var(--puzzle-tab-size);
+          height: var(--puzzle-tab-size);
           background: var(--heytrama-neutral-100);
         }
 
         .methodology-bento-card::after {
           z-index: 2;
+          width: var(--puzzle-socket-size);
+          height: var(--puzzle-socket-size);
           background: var(--heytrama-bone);
         }
 
-        .methodology-step-01 { padding-right: 64px; padding-bottom: 64px; }
-        .methodology-step-01::before { top: 50%; right: var(--puzzle-tab-offset); transform: translateY(-50%); }
-        .methodology-step-01::after { right: 50%; bottom: var(--puzzle-tab-offset); transform: translateX(50%); }
+        .methodology-step-01 { padding-right: 56px; padding-bottom: 52px; }
+        .methodology-step-01::before { top: 50%; right: var(--puzzle-tab-offset); transform: translateY(-50%); clip-path: inset(-2px -2px -2px 9px); }
+        .methodology-step-01::after { right: 50%; bottom: var(--puzzle-socket-offset); transform: translateX(50%); clip-path: inset(-2px -2px 25px -2px); }
 
-        .methodology-step-02 { padding-bottom: 48px; padding-left: 64px; }
-        .methodology-step-02::before { bottom: var(--puzzle-tab-offset); left: 50%; transform: translateX(-50%); }
-        .methodology-step-02::after { top: 50%; left: var(--puzzle-tab-offset); transform: translateY(-50%); }
+        .methodology-step-02 { padding-bottom: 44px; padding-left: 56px; }
+        .methodology-step-02::before { bottom: var(--puzzle-tab-offset); left: 50%; transform: translateX(-50%); clip-path: inset(9px -2px -2px -2px); }
+        .methodology-step-02::after { top: 50%; left: var(--puzzle-socket-offset); transform: translateY(-50%); clip-path: inset(-2px -2px -2px 25px); }
 
-        .methodology-step-03 { padding-top: 48px; padding-right: 64px; }
-        .methodology-step-03::before { top: var(--puzzle-tab-offset); left: 70%; transform: translateX(-50%); }
-        .methodology-step-03::after { top: 50%; right: var(--puzzle-tab-offset); transform: translateY(-50%); }
+        .methodology-step-03 { padding-top: 44px; padding-right: 56px; }
+        .methodology-step-03::before { top: var(--puzzle-tab-offset); left: 70%; transform: translateX(-50%); clip-path: inset(-2px -2px 9px -2px); }
+        .methodology-step-03::after { top: 50%; right: var(--puzzle-socket-offset); transform: translateY(-50%); clip-path: inset(-2px 25px -2px -2px); }
 
-        .methodology-step-04 { padding-top: 64px; padding-left: 48px; }
-        .methodology-step-04::before { top: 50%; left: var(--puzzle-tab-offset); transform: translateY(-50%); }
-        .methodology-step-04::after { top: var(--puzzle-tab-offset); left: 64.2857%; transform: translateX(-50%); }
-
-        .methodology-bento-card.is-visible {
-          animation: methodology-bento-enter 420ms ease both;
-          animation-delay: var(--stagger, 0ms);
-        }
+        .methodology-step-04 { padding-top: 52px; padding-left: 48px; }
+        .methodology-step-04::before { top: 50%; left: var(--puzzle-tab-offset); transform: translateY(-50%); clip-path: inset(-2px 9px -2px -2px); }
+        .methodology-step-04::after { top: var(--puzzle-socket-offset); left: 64.2857%; transform: translateX(-50%); clip-path: inset(25px -2px -2px -2px); }
 
         @keyframes methodology-bento-enter {
           from {
@@ -176,44 +200,29 @@ export default function Metodologia() {
           }
         }
 
-        @media (min-width: 768px) {
-          .methodology-step-01 { padding-right: 64px; padding-bottom: 64px; }
-          .methodology-step-02 { padding-bottom: 48px; padding-left: 64px; }
-          .methodology-step-03 { padding-top: 48px; padding-right: 64px; }
-          .methodology-step-04 { padding-top: 64px; padding-left: 48px; }
-
-          .methodology-bento-card h3 {
-            font-size: 24px;
-          }
-        }
-
         @media (max-width: 767px) {
           .methodology-bento-grid {
-            min-height: 600px;
-            grid-template-rows: repeat(2, minmax(297px, 1fr));
-            gap: 6px;
-            --puzzle-tab-size: 30px;
-            --puzzle-tab-offset: -18px;
+            min-height: 0;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto;
+            grid-template-areas:
+              "step-01"
+              "step-02"
+              "step-03"
+              "step-04";
+            gap: 12px;
           }
 
           .methodology-bento-card {
-            min-height: 288px;
-            border-radius: 12px;
-            padding: 24px 16px;
+            min-height: 0;
+            border-radius: 16px;
+            padding: 24px 20px;
           }
 
-          .methodology-bento-card h3 {
-            font-size: 20px;
+          .methodology-bento-card::before,
+          .methodology-bento-card::after {
+            display: none;
           }
-
-          .methodology-bento-card p {
-            font-size: 14px;
-          }
-
-          .methodology-step-01 { padding-right: 24px; padding-bottom: 32px; }
-          .methodology-step-02 { padding-bottom: 24px; padding-left: 24px; }
-          .methodology-step-03 { padding-top: 24px; padding-right: 24px; }
-          .methodology-step-04 { padding-top: 32px; padding-left: 24px; }
         }
 
         @media (min-width: 768px) and (max-width: 1023px) {
@@ -234,12 +243,14 @@ export default function Metodologia() {
 
         @media (min-width: 1024px) {
           .methodology-bento-grid {
-            min-height: 548px;
+            min-height: 516px;
           }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .methodology-bento-card {
+          .methodology-bento-card,
+          .methodology-card-inner {
+            opacity: 1 !important;
             animation: none !important;
             transition: none !important;
             transform: none !important;
