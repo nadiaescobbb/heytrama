@@ -133,10 +133,10 @@ const Index = () => {
                 </div>
               </div>
             </div>
+          </div>
 
-            <div className="hm-host" aria-hidden="true">
-              <MascotaTrama size={600} disableIntroOnMobile />
-            </div>
+          <div className="hm-host" aria-hidden="true">
+            <MascotaTrama size={600} disableIntroOnMobile />
           </div>
         </div>
       </section>

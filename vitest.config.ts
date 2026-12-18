@@ -11,6 +11,9 @@ export default defineConfig({
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
   resolve: {
-    alias: { "@": path.resolve(import.meta.dirname, "./src") },
+    alias: {
+      "@/ui": path.resolve(import.meta.dirname, "./ui"),
+      "@": path.resolve(import.meta.dirname, "./src"),
+    },
   },
 });

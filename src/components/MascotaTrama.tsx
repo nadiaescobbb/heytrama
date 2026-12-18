@@ -34,6 +34,12 @@ const MOVEMENT_THRESHOLD = 5
 
 const ORBIT_DURATION = 3.4
 const BLASE_DURATION = 0.85
+const HEADLINE_LOOK = lookTarget({
+  nx: 0,
+  ny: 0.2,
+  tour: 1,
+  pointer: false
+})
 
 type ExpressionId = 'surpris' | 'colere' | 'blase'
 
@@ -77,6 +83,9 @@ export default function MascotaTrama({
     if (disableIntroOnMobile && !startsInIdle) {
       engine.setState('orbit', clock)
       setFrame(engine.sample(clock))
+    } else if (startsInIdle) {
+      engine.setLook(HEADLINE_LOOK, clock, 0)
+      setFrame(engine.sample(clock))
     }
 
     let pointer: { x: number; y: number } | null = null
@@ -107,7 +116,9 @@ export default function MascotaTrama({
     function onPointerMove(event: PointerEvent) {
       if (event.pointerType === 'touch') return
 
-      const box = svgRef.current?.getBoundingClientRect()
+      const svg = svgRef.current
+      const trackEl = svg?.closest('.hero-start') ?? svg
+      const box = trackEl?.getBoundingClientRect()
 
       if (!box || box.width === 0 || box.height === 0) {
         return
@@ -126,7 +137,7 @@ export default function MascotaTrama({
           aiming = false
           leftAt = clock
 
-          engine.setLook(null, clock, TURN_TIME)
+          engine.setLook(HEADLINE_LOOK, clock, TURN_TIME)
           setExpression('blase')
         }
 
@@ -168,7 +179,7 @@ export default function MascotaTrama({
     function aim() {
       if (!inside || !pointer) {
         if (aiming) {
-          engine.setLook(null, clock, TURN_TIME)
+          engine.setLook(HEADLINE_LOOK, clock, TURN_TIME)
           aiming = false
         }
 
@@ -220,6 +231,7 @@ export default function MascotaTrama({
       if (!orbitFinished && clock >= ORBIT_DURATION) {
         orbitFinished = true
         engine.setState('idle', clock)
+        engine.setLook(HEADLINE_LOOK, clock, TURN_TIME)
       }
 
       // Interacción habilitada una vez terminada la entrada.

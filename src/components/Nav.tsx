@@ -185,7 +185,7 @@ export const Nav = ({ variant = "default" }: NavProps) => {
             <path d="M 568 2 L 734 2 A 24 24 0 0 1 734 50 L 568 50 A 24 24 0 0 1 568 2 Z" />
           </svg>
 
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             {NAV_LINKS.map(({ label, to, isHash }) =>
               isHash ? (
                 <a
@@ -222,7 +222,7 @@ export const Nav = ({ variant = "default" }: NavProps) => {
             ref={toggleBtnRef}
             type="button"
             onClick={() => setIsOpen((open) => !open)}
-            className={`nav-mobile-toggle md:hidden ${isDark ? "bg-black/40 text-white" : ""}`}
+            className={`nav-mobile-toggle lg:hidden ${isDark ? "bg-black/40 text-white" : ""}`}
             aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
@@ -240,7 +240,7 @@ export const Nav = ({ variant = "default" }: NavProps) => {
             role="dialog"
             aria-modal="true"
             aria-label="Menú de navegación"
-            className={`mobile-nav-panel open pointer-events-auto fixed left-6 right-6 top-24 w-auto max-w-none rounded-[1.75rem] border p-6 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-2xl md:hidden ${
+            className={`mobile-nav-panel open pointer-events-auto fixed left-6 right-6 top-24 w-auto max-w-none rounded-[1.75rem] border p-6 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-2xl lg:hidden ${
               isDark
                 ? "border-white/10 bg-neutral-950/95 text-white"
                 : "border-black/10 bg-white/95"
@@ -287,7 +287,7 @@ export const Nav = ({ variant = "default" }: NavProps) => {
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-[90] bg-background/30 backdrop-blur-sm animate-in fade-in duration-700 md:hidden"
+          className="fixed inset-0 z-[90] bg-background/30 backdrop-blur-sm animate-in fade-in duration-700 lg:hidden"
           onClick={() => closeMenu(true)}
         />
       )}
