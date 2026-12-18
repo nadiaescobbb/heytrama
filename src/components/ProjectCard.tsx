@@ -12,7 +12,7 @@ interface ProjectCardProps {
 
 const revealEase = [0.2, 0, 0, 1] as const;
 
-const statusLabels: Record<Project["status"], string> = {
+const statusLabels: Record<NonNullable<Project["status"]>, string> = {
   maqueta: "Maqueta",
   "en-desarrollo": "En desarrollo",
   publicado: "Publicado",
@@ -129,15 +129,17 @@ export const ProjectCard = ({
             {tags}
           </p>
 
-          <span
-            className={`shrink-0 border px-2 py-1 font-mono text-[10px] uppercase tracking-wider ${
-              isLight
-                ? "border-foreground/20 text-muted"
-                : "border-background/20 text-background/60"
-            }`}
-          >
-            {statusLabels[project.status]}
-          </span>
+          {project.status && (
+            <span
+              className={`shrink-0 border px-2 py-1 font-mono text-[10px] uppercase tracking-wider ${
+                isLight
+                  ? "border-foreground/20 text-muted"
+                  : "border-background/20 text-background/60"
+              }`}
+            >
+              {statusLabels[project.status]}
+            </span>
+          )}
         </div>
 
         <div className="flex justify-between gap-4 pt-2">
