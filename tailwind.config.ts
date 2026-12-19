@@ -25,7 +25,7 @@ export default {
       },
       fontFamily: {
         heading: ["Fraunces", "Iowan Old Style", "serif"],
-        mono: ["Orlean", "Courier New", "monospace"],
+        mono: ["IBM Plex Mono", "Courier New", "monospace"],
         sans: ["Aventa", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {

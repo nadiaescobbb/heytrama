@@ -37,7 +37,7 @@ export const projects: Project[] = [
       "Optimización",
     ],
     image: "/assets/home-nav.png",
-    demoUrl: "https://www.xn--joyerarelojeracuore-p1bi.com/",
+    demoUrl: "https://www.cuorejoyeriayrelojeria.com/",
   },
 ];
 
