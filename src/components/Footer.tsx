@@ -106,13 +106,13 @@ export const Footer = ({
                 </Link>
               </li>
               <li>
-                <a href="/#proceso" onClick={(event) => handleHashClick(event, "/#proceso")} className="text-white/90 hover:text-white transition-colors">
-                  Cómo trabajamos
+                <a href="/#servicios" onClick={(event) => handleHashClick(event, "/#servicios")} className="text-white/90 hover:text-white transition-colors">
+                  Servicios
                 </a>
               </li>
               <li>
-                <a href="/#servicios" onClick={(event) => handleHashClick(event, "/#servicios")} className="text-white/90 hover:text-white transition-colors">
-                  Servicios
+                <a href="/#proceso" onClick={(event) => handleHashClick(event, "/#proceso")} className="text-white/90 hover:text-white transition-colors">
+                  Cómo trabajamos
                 </a>
               </li>
               <li>

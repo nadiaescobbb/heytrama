@@ -40,7 +40,7 @@ const NotFound = () => {
           
           <div className="mt-8 max-w-xl mx-auto">
             <p className="text-base text-muted leading-relaxed md:text-lg font-light">
-              Si estabas buscando a alguien que entienda tu negocio antes de diseñar una web, estás en el lugar correcto. El link no, pero el destino quizás sí.
+              Si estabas buscando un equipo que entienda tu negocio antes de diseñar una web, estás en el lugar correcto. El link no, pero el destino quizás sí.
             </p>
           </div>
           

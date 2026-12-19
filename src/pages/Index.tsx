@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
-import { homeProjects, waLink } from "@/data/projects";
+import { homeProjects } from "@/data/projects";
 import Metodologia from "@/components/Metodologia";
 import { ServicesStack } from "@/components/ServicesStack";
 import { buildStructuredData, ROUTE_SEO, setSeo } from "@/lib/seo";
@@ -104,11 +104,7 @@ const Index = () => {
                   style={{ animationDelay: "80ms" }}
                 >
                   <a
-                    href={waLink(
-                      "Hola, vi HeyTrama y quiero contarles sobre mi proyecto."
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="#contacto"
                     className="hero-primary-cta group px-7 py-4 text-[clamp(12px,3.8vw,14px)] sm:text-sm md:text-base"
                   >
                     <span>Contar mi proyecto</span>
@@ -141,11 +137,11 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ── METODOLOGÍA / NUESTRO PROCESO ─────────────────────── */}
-      <Metodologia />
-
       {/* ── SERVICIOS STACKED ────────────────────────────────────── */}
       <ServicesStack />
+
+      {/* ── METODOLOGÍA / NUESTRO PROCESO ─────────────────────── */}
+      <Metodologia />
 
       {/* ── PROYECTOS ───────────────────────────────────────────── */}
       <section
