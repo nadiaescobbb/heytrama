@@ -1,17 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, Menu, X } from "lucide-react";
-import { waLink } from "@/data/projects";
 import { Logo } from "./Logo";
 
 const NAV_LINKS = [
   { label: "Proyectos", to: "/proyectos", isHash: false },
-  { label: "Cómo trabajamos", to: "/#proceso", isHash: true },
   { label: "Servicios", to: "/#servicios", isHash: true },
+  { label: "Cómo trabajamos", to: "/#proceso", isHash: true },
   { label: "Preguntas", to: "/#preguntas", isHash: true },
 ] as const;
 
-const WHATSAPP_MESSAGE = "Hola, vi HeyTrama y quiero contarles sobre mi proyecto.";
 const navPillBase = "rounded-full backdrop-blur-md border transition-colors";
 
 interface NavProps {
@@ -210,9 +208,8 @@ export const Nav = ({ variant = "default" }: NavProps) => {
           </div>
 
           <a
-            href={waLink(WHATSAPP_MESSAGE)}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/#contacto"
+            onClick={(event) => handleHashClick(event, "/#contacto")}
             className={`nav-menu-cta group ${!isScrolled && isHome ? "unscrolled" : ""}`}
           >
             <span>Contar mi proyecto</span>
@@ -273,9 +270,8 @@ export const Nav = ({ variant = "default" }: NavProps) => {
             )}
             <div className="mt-8 border-t border-border pt-8">
               <a
-                href={waLink(WHATSAPP_MESSAGE)}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/#contacto"
+                onClick={(event) => handleHashClick(event, "/#contacto")}
                 className="btn-primary-trama group w-full justify-center"
               >
                 <span>Contar mi proyecto</span>
