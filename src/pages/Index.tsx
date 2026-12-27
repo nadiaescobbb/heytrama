@@ -1,15 +1,12 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { Reveal } from "@/components/Reveal";
-import { Nav } from "@/components/Nav";
+import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
-import { homeProjects } from "@/data/projects";
 import Metodologia from "@/components/Metodologia";
 import { ServicesStack } from "@/components/ServicesStack";
+import { FeaturedProject } from "@/components/FeaturedProject";
 import { buildStructuredData, ROUTE_SEO, setSeo } from "@/lib/seo";
-import { ProjectCard } from "@/components/ProjectCard";
-import MascotaTrama from "@/components/MascotaTrama";
 
 const FAQS = [
   {
@@ -55,128 +52,12 @@ const Index = () => {
 
   return (
     <div className="relative min-h-screen selection:bg-[hsl(var(--accent))] selection:text-white overflow-x-clip">
-      <Nav />
-
-      {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="hero-start relative flex min-h-[100svh] flex-col overflow-x-clip pt-20 pb-12">
-        <div className="hm-inner">
-          {/* Mismo contenedor que el resto de la página: el borde izquierdo queda alineado */}
-          <div className="container-trama hero-content-layout relative z-10">
-            <div className="max-w-[576px] heytrama-visual-scope heytrama-home-hero-copy">
-              <h1 className="font-heading font-medium leading-[1.08] tracking-tight text-foreground [font-size:clamp(26px,5.4vw,64px)]">
-                <span
-                  className="block animate-reading-text lg:whitespace-nowrap"
-                  style={{ animationDelay: "0ms" }}
-                >
-                  Primero entendemos
-                </span>
-                <span
-                  className="block animate-reading-text lg:whitespace-nowrap"
-                  style={{ animationDelay: "20ms" }}
-                >
-                  el problema.
-                </span>
-                <span
-                  className="block animate-reading-text lg:whitespace-nowrap"
-                  style={{ animationDelay: "40ms" }}
-                >
-                  Después lo diseñamos
-                </span>
-                <span
-                  className="block animate-reading-text lg:whitespace-nowrap"
-                  style={{ animationDelay: "60ms" }}
-                >
-                  y lo desarrollamos.
-                </span>
-              </h1>
-
-              <div className="hero-copy-bottom">
-                <p className="mt-7 max-w-[448px] font-sans text-[14px] leading-relaxed text-muted [text-wrap:balance] sm:text-lg md:mt-8">
-                  En HeyTrama diseñamos y desarrollamos sitios web, aplicaciones
-                  y software para negocios y organizaciones. Cada proyecto
-                  comienza por entender qué necesitás resolver y definir la
-                  solución adecuada.
-                </p>
-
-                {/* CTAs */}
-                <div
-                  className="flex flex-col items-start gap-5 pt-8 sm:flex-row sm:items-center sm:gap-8 sm:pt-10 animate-reading-text"
-                  style={{ animationDelay: "80ms" }}
-                >
-                  <a
-                    href="#contacto"
-                    className="hero-primary-cta group px-7 py-4 text-[clamp(12px,3.8vw,14px)] sm:text-sm md:text-base"
-                  >
-                    <span>Contar mi proyecto</span>
-                  </a>
-
-                  <Link
-                    to="/proyectos"
-                    className="group inline-flex items-center gap-2 py-2 font-sans text-[15px] md:text-base font-medium tracking-[0.01em] text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-                  >
-                    <span className="relative py-1">
-                      Ver proyectos
-                      <span
-                        className="absolute inset-x-0 bottom-0 h-px bg-current opacity-30"
-                        aria-hidden="true"
-                      />
-                      <span
-                        className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-current transition-transform [transition-duration:250ms] [transition-timing-function:var(--ease-standard)] group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="hm-host" aria-hidden="true">
-            <MascotaTrama size={600} disableIntroOnMobile />
-          </div>
-        </div>
-      </section>
-
-      {/* ── SERVICIOS STACKED ────────────────────────────────────── */}
+      <Hero />
       <ServicesStack />
+      <FeaturedProject />
 
       {/* ── METODOLOGÍA / NUESTRO PROCESO ─────────────────────── */}
       <Metodologia />
-
-      {/* ── PROYECTOS ───────────────────────────────────────────── */}
-      <section
-        className="bg-[var(--heytrama-charcoal)] py-20 text-[var(--heytrama-bone)] md:py-28 heytrama-visual-scope"
-        id="proyectos"
-      >
-        <div className="container-trama">
-          <div className="mb-12 flex flex-col gap-5 md:mb-16 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p className="font-mono text-micro font-medium uppercase tracking-[0.01em] text-[var(--heytrama-bone)]">
-                PROYECTOS
-              </p>
-              <h2 className="mt-4 font-heading text-4xl font-normal tracking-tight text-[var(--heytrama-bone)] sm:text-5xl">
-                Trabajo realizado
-              </h2>
-            </div>
-            <Link
-              to="/proyectos"
-              className="inline-flex items-center gap-2 py-2 font-sans text-[15px] font-medium text-[var(--heytrama-bone)] transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--heytrama-bone)] md:text-base"
-            >
-              Ver todos los proyectos
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8">
-            {homeProjects.map((project, index) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                index={index}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ── PREGUNTAS FRECUENTES ─────────────────────────────────── */}
       <section

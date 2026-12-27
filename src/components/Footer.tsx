@@ -32,7 +32,7 @@ export const Footer = ({
 
   return (
     <footer
-      className={`${editorialHome ? "heytrama-visual-scope bg-[var(--heytrama-charcoal)] text-[var(--heytrama-bone)]" : "bg-[#050505] text-white"} pt-20 md:pt-28 pb-12 overflow-hidden`}
+      className={`${editorialHome ? "heytrama-visual-scope bg-[var(--heytrama-charcoal)] text-[var(--heytrama-bone)]" : "bg-foreground text-white"} pt-20 md:pt-28 pb-12 overflow-hidden`}
     >
       <div className="container-trama">
         <Link to="/" className="mb-12 inline-flex items-center gap-3 text-white" aria-label="HeyTrama, inicio">

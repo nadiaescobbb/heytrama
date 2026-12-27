@@ -113,8 +113,8 @@ export default function Projects() {
                 onClick={() => setActiveFilter(category)}
                 className={`rounded-full border px-5 py-2.5 text-[15px] md:text-sm uppercase tracking-[0.01em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background ${
                   isActive
-                    ? "--is-active bg-white border-white text-black"
-                    : "bg-[#111] border-white/15 text-white/60 hover:border-white/30 hover:bg-white/10 hover:text-white"
+                    ? "--is-active bg-white border-white text-foreground"
+                    : "bg-foreground border-white/15 text-white/60 hover:border-white/30 hover:bg-white/10 hover:text-white"
                 }`}
                 aria-pressed={isActive}
               >
@@ -173,7 +173,7 @@ export default function Projects() {
             href={waLink("Hola, vi HeyTrama y quiero contarles sobre mi proyecto.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-10 inline-flex items-center gap-2 rounded-full border border-white bg-white px-8 py-4 text-[15px] md:text-sm font-medium uppercase tracking-[0.01em] text-black transition-colors duration-200 hover:bg-black hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background"
+            className="mt-10 inline-flex items-center gap-2 rounded-full border border-white bg-white px-8 py-4 text-[15px] md:text-sm font-medium uppercase tracking-[0.01em] text-foreground transition-colors duration-200 hover:bg-foreground hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background"
           >
             <span>Hablemos</span>
           </a>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
+import { FlexiblePuzzlePiece, PuzzlePiece } from "./PuzzlePiece";
 
 const NAV_LINKS = [
   { label: "Proyectos", to: "/proyectos", isHash: false },
@@ -10,21 +11,27 @@ const NAV_LINKS = [
   { label: "Preguntas", to: "/#preguntas", isHash: true },
 ] as const;
 
+/** En la home, "Proyectos" baja a la sección en lugar de cambiar de página. */
+const HOME_LINKS = NAV_LINKS.map(({ label, to }) => ({
+  label,
+  to: to === "/proyectos" ? "/#proyectos" : to,
+}));
+
 const navPillBase = "rounded-full backdrop-blur-md border transition-colors";
 
-interface NavProps {
+interface PageNavProps {
   variant?: "default" | "dark-transparent";
 }
 
-export const Nav = ({ variant = "default" }: NavProps) => {
+const PageNav = ({ variant = "default" }: PageNavProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const isHome = pathname === "/";
   const isDark = variant === "dark-transparent" || pathname.startsWith("/proyectos");
-  const navPillDark = "bg-black/40 border-white/10 text-white";
-  const navPillLight = "bg-white/90 border-black/5 text-black/80";
+  const navPillDark = "bg-foreground/40 border-white/10 text-white";
+  const navPillLight = "bg-white/90 border-black/5 text-foreground/80";
   const navPillClasses = `${navPillBase} ${isDark ? navPillDark : navPillLight}`;
   const navLinkDark = isDark ? "nav-menu-link-dark" : "";
 
@@ -158,7 +165,7 @@ export const Nav = ({ variant = "default" }: NavProps) => {
               className={`nav-volver-pill pointer-events-auto inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-[15px] md:text-sm shadow-sm backdrop-blur-md ${
                 isDark
                   ? "border-white/20 bg-transparent text-white"
-                  : "border-black/10 bg-white/80 text-[#171717]"
+                  : "border-black/10 bg-white/80 text-foreground"
               }`}
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -219,7 +226,7 @@ export const Nav = ({ variant = "default" }: NavProps) => {
             ref={toggleBtnRef}
             type="button"
             onClick={() => setIsOpen((open) => !open)}
-            className={`nav-mobile-toggle lg:hidden ${isDark ? "bg-black/40 text-white" : ""}`}
+            className={`nav-mobile-toggle lg:hidden ${isDark ? "bg-foreground/40 text-white" : ""}`}
             aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
@@ -239,7 +246,7 @@ export const Nav = ({ variant = "default" }: NavProps) => {
             aria-label="Menú de navegación"
             className={`mobile-nav-panel open pointer-events-auto fixed left-6 right-6 top-24 w-auto max-w-none rounded-[1.75rem] border p-6 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-2xl lg:hidden ${
               isDark
-                ? "border-white/10 bg-neutral-950/95 text-white"
+                ? "border-white/10 bg-foreground/95 text-white"
                 : "border-black/10 bg-white/95"
             }`}
           >
@@ -290,3 +297,151 @@ export const Nav = ({ variant = "default" }: NavProps) => {
     </>
   );
 };
+
+const INK_PIECE = "fill-[var(--heytrama-charcoal)]";
+const LIGHT_PIECE = "fill-[var(--heytrama-piece)]";
+
+function HomeMark() {
+  return (
+    <span className="relative grid h-[52px] w-[52px] flex-none place-items-center">
+      <PuzzlePiece width={52} right="tongue" className={INK_PIECE} />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 32 32"
+        className="relative h-11 w-11 fill-[var(--heytrama-bone)]"
+      >
+        <g transform="rotate(28 16 16)">
+          <rect x="8.6" y="9.5" width="6.4" height="13.5" rx="3.2" />
+          <rect x="17" y="7" width="6.4" height="13.5" rx="3.2" />
+        </g>
+      </svg>
+    </span>
+  );
+}
+
+interface HomeNavProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+function HomeNav({ open, onOpenChange }: HomeNavProps) {
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      onOpenChange(false);
+      toggleRef.current?.focus();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open, onOpenChange]);
+
+  return (
+    <>
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden="true"
+        onClick={() => onOpenChange(false)}
+        className={`nav-home-veil ${open ? "is-open" : ""}`}
+      />
+
+      <header className="nav-home">
+        <nav aria-label="Navegación principal" className="nav-home-row">
+          <Link
+            to="/"
+            aria-label="heytrama, inicio"
+            className="flex flex-1 gap-[3px] nav-wide:flex-none"
+          >
+            <HomeMark />
+            <span className="relative flex h-[52px] flex-1 items-center pl-8 text-[19px] max-[359px]:pl-[25px] max-[359px]:text-[17px] nav-wide:w-[138px] nav-wide:flex-none nav-wide:text-lg">
+              <span className="nav-wide:hidden">
+                <FlexiblePuzzlePiece className={LIGHT_PIECE} />
+              </span>
+              <span className="hidden nav-wide:block">
+                <PuzzlePiece width={138} left="socket" className={LIGHT_PIECE} />
+              </span>
+              <span className="relative">heytrama</span>
+            </span>
+          </Link>
+
+          <div className="hidden gap-[3px] text-[15px] nav-wide:flex xl:text-base">
+            <div className="relative h-[52px] w-[480px] pl-6 pr-10 xl:w-[556px] xl:pl-[26px] xl:pr-[46px]">
+              <span className="xl:hidden">
+                <PuzzlePiece width={480} right="socket" className={LIGHT_PIECE} />
+              </span>
+              <span className="hidden xl:block">
+                <PuzzlePiece width={556} right="socket" className={LIGHT_PIECE} />
+              </span>
+              <div className="relative flex h-full items-center justify-between">
+                {HOME_LINKS.map(({ label, to }) => (
+                  <Link key={to} to={to} className="nav-home-link">
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <Link
+              to="/#contacto"
+              className="nav-home-link relative grid h-[52px] w-[186px] place-items-center text-[var(--heytrama-bone)]"
+            >
+              <PuzzlePiece width={186} left="tongue" className={INK_PIECE} />
+              <span className="relative">Contar mi proyecto</span>
+            </Link>
+          </div>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls="home-menu"
+            onClick={() => onOpenChange(!open)}
+            className="relative h-[52px] w-28 flex-none text-[17px] max-[359px]:w-24 text-[var(--heytrama-bone)] nav-wide:hidden"
+          >
+            <span className="max-[359px]:hidden">
+              <PuzzlePiece width={112} left="tongue" className={INK_PIECE} />
+            </span>
+            <span className="hidden max-[359px]:block">
+              <PuzzlePiece width={96} left="tongue" className={INK_PIECE} />
+            </span>
+            <span className="relative">{open ? "Cerrar" : "Menú"}</span>
+          </button>
+        </nav>
+
+        <div className={`nav-home-panel ${open ? "is-open" : ""}`}>
+          <span aria-hidden="true" className="nav-home-joint" />
+          <div id="home-menu" className="nav-home-menu">
+            <div className="min-h-0 overflow-hidden">
+              <ul className="nav-home-list font-heading">
+                {HOME_LINKS.map(({ label, to }) => (
+                  <li key={to}>
+                    <Link
+                      to={to}
+                      onClick={() => onOpenChange(false)}
+                      className="nav-home-link block py-[11px]"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+    </>
+  );
+}
+
+type NavProps = PageNavProps | ({ variant: "home" } & HomeNavProps);
+
+export const Nav = (props: NavProps) =>
+  props.variant === "home" ? (
+    <HomeNav open={props.open} onOpenChange={props.onOpenChange} />
+  ) : (
+    <PageNav variant={props.variant} />
+  );

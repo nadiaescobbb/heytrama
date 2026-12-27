@@ -1,3 +1,4 @@
+import MascotaTrama from "@/components/MascotaTrama";
 import { useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import { waLink } from "@/data/projects";
@@ -294,13 +295,23 @@ export const ContactForm = () => {
       </fieldset>
 
       {/* Detalle del proyecto */}
-      <div className="space-y-1.5">
-        <label
-          htmlFor="contact-message"
-          className="font-sans text-micro uppercase text-foreground font-medium block"
-        >
-          ¿Qué necesitás resolver? *
-        </label>
+      <div>
+        <div className="flex items-end justify-between gap-4">
+          <label
+            htmlFor="contact-message"
+            className="pb-1.5 font-sans text-micro uppercase text-foreground font-medium block"
+          >
+            ¿Qué necesitás resolver? *
+          </label>
+
+          {/* Apoyada en el borde del campo, mirando lo que se escribe. */}
+          <span
+            className="pointer-events-none mr-6 block shrink-0 md:mr-10"
+            aria-hidden="true"
+          >
+            <MascotaTrama size={88} mirada="campo" />
+          </span>
+        </div>
 
         <textarea
           id="contact-message"
@@ -321,7 +332,7 @@ export const ContactForm = () => {
           className="w-full resize-none rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
         />
 
-        <p className="text-xs text-muted-foreground text-right font-sans">
+        <p className="mt-1.5 text-xs text-muted-foreground text-right font-sans">
           {message.length}/2000
         </p>
       </div>

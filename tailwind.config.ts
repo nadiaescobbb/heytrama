@@ -12,6 +12,10 @@ export default {
       screens: { "2xl": "1100px" },
     },
     extend: {
+      screens: {
+        /** La navegación completa de la home entra desde acá. */
+        "nav-wide": "1000px",
+      },
       fontSize: {
         micro: ["0.875rem", { lineHeight: "1.35", letterSpacing: "0.01em" }],
         tag: ["0.875rem", { lineHeight: "1.35", letterSpacing: "0.01em" }],

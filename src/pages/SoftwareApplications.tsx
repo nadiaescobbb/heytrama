@@ -271,7 +271,7 @@ export default function SoftwareApplications() {
               <div className="mt-10 flex flex-wrap items-center gap-6">
                 <Link
                   to="/#contacto"
-                  className="inline-flex items-center justify-center rounded-full bg-white px-7 py-4 font-mono text-sm font-medium uppercase tracking-[0.01em] text-black transition-opacity hover:opacity-90"
+                  className="inline-flex items-center justify-center rounded-full bg-white px-7 py-4 font-mono text-sm font-medium uppercase tracking-[0.01em] text-foreground transition-opacity hover:opacity-90"
                 >
                   Enviar consulta
                 </Link>

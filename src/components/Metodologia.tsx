@@ -93,18 +93,18 @@ export default function Metodologia() {
             >
               <div className="methodology-card-inner flex flex-1 flex-col justify-between gap-8">
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-heading text-xl font-medium leading-tight tracking-[-0.015em] text-[#111111] md:text-2xl">
+                  <h3 className="font-heading text-xl font-medium leading-tight tracking-[-0.015em] text-foreground md:text-2xl">
                     {step.name}
                   </h3>
                   <span
-                    className="font-mono text-xs tabular-nums tracking-[0.04em] text-[#111111]/40"
+                    className="font-mono text-xs tabular-nums tracking-[0.04em] text-foreground/40"
                     aria-hidden="true"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
 
-                <p className="max-w-[42ch] font-sans text-sm leading-relaxed text-[#111111]/75 md:text-base">
+                <p className="max-w-[42ch] font-sans text-sm leading-relaxed text-foreground/75 md:text-base">
                   {step.description}
                 </p>
               </div>
@@ -113,7 +113,7 @@ export default function Metodologia() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .methodology-bento-grid {
           isolation: isolate;
           grid-template-areas:
@@ -293,7 +293,7 @@ export default function Metodologia() {
             transform: none !important;
           }
         }
-      `}</style>
+      ` }} />
     </section>
   );
 }
