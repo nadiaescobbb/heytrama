@@ -5,7 +5,7 @@ Sitio institucional de **HeyTrama**, estudio independiente que trabaja entre est
 El proyecto presenta los servicios del estudio, su metodología de trabajo, proyectos y canales de contacto.
 
 **Web:** https://www.heytrama.com
-**Repositorio:** https://github.com/nadiaescobbb/tramastudio
+**Repositorio:** https://github.com/nadiaescobbb/heytrama
 
 ## Stack
 
@@ -74,8 +74,8 @@ Los datos se centralizan en `src/data/projects.ts`.
 Requisitos: Node.js y npm.
 
 ```bash
-git clone https://github.com/nadiaescobbb/tramastudio.git
-cd tramastudio
+git clone https://github.com/nadiaescobbb/heytrama.git
+cd heytrama
 npm install
 ```
 
