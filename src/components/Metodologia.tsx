@@ -1,299 +1,132 @@
+import { useState } from "react";
+import { Socket, Tongue } from "@/components/PuzzlePiece";
 
-import { useEffect, useRef, type CSSProperties } from "react";
-
-const steps = [
+const STEPS = [
   {
     name: "Entender",
     description:
-      "Conocemos tu negocio, el problema y qué necesitás conseguir.",
-    layout: "methodology-step-01",
+      "Conocemos tu negocio, qué te está frenando y qué necesitás conseguir.",
+    // Espacios duros: el corte de línea cae antes de cada frase.
+    outcome: "Queda claro qué hace\u00a0falta. Y\u00a0qué\u00a0no.",
   },
   {
     name: "Estructurar",
-    description:
-      "Definimos el alcance, las funcionalidades y cómo se organizará el proyecto.",
-    layout: "methodology-step-02",
+    description: "Ordenamos lo que hay que hacer y lo que puede esperar.",
+    outcome: "Queda el alcance por escrito.",
   },
   {
     name: "Diseñar",
-    description:
-      "Trabajamos sobre la estructura, las interfaces y la experiencia de uso.",
-    layout: "methodology-step-03",
+    description: "Armamos las pantallas y cómo se usa cada una.",
+    outcome: "Lo ves antes de que se programe.",
   },
   {
     name: "Desarrollar",
-    description:
-      "Programamos, integramos y comprobamos que todo funcione antes de publicar o entregar.",
-    layout: "methodology-step-04",
+    description: "Programamos, integramos y probamos.",
+    outcome: "Queda funcionando.",
   },
-] as const;
+];
+
+const LAST = STEPS.length - 1;
+
+/** Une la etapa con la que sigue. */
+function StepTongue() {
+  return (
+    <svg aria-hidden="true" width="1" height="1" className="process-tongue">
+      <g>
+        <Socket />
+        <Tongue />
+      </g>
+    </svg>
+  );
+}
+
+/** Escritorio: las cuatro etapas a la vista, en una tira. */
+function StepsStrip() {
+  return (
+    <ol className="process-strip hidden nav-wide:grid">
+      {STEPS.map((step, i) => (
+        <li key={step.name} className="process-piece">
+          <h3 className="font-heading">{step.name}</h3>
+          <p className="process-description">{step.description}</p>
+          <p className="process-outcome font-heading">
+            <span>{step.outcome}</span>
+          </p>
+          {i < LAST && <StepTongue />}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Celular y tablet vertical: siempre hay una etapa abierta. */
+function StepsAccordion() {
+  const [open, setOpen] = useState(0);
+
+  return (
+    <ol className="process-steps nav-wide:hidden">
+      {STEPS.map((step, i) => {
+        const isOpen = i === open;
+        const contentId = `process-step-${i}`;
+
+        return (
+          <li
+            key={step.name}
+            className={`process-piece ${isOpen ? "is-open" : ""}`}
+          >
+            <h3 className="font-heading">
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={contentId}
+                onClick={() => setOpen(i)}
+              >
+                {step.name}
+              </button>
+            </h3>
+            <div
+              id={contentId}
+              aria-hidden={!isOpen}
+              className="process-content"
+            >
+              <div>
+                <div className="process-body">
+                  <p>{step.description}</p>
+                  <p className="process-outcome font-heading">
+                    {step.outcome}
+                  </p>
+                </div>
+              </div>
+            </div>
+            {i < LAST && <StepTongue />}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 export default function Metodologia() {
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const grid = gridRef.current;
-
-    if (!grid) return;
-
-    const items = grid.querySelectorAll<HTMLElement>("[data-bento-reveal]");
-    if (!("IntersectionObserver" in window)) {
-      items.forEach((item) => item.classList.add("is-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12 },
-    );
-
-    items.forEach((item) => {
-      observer.observe(item);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section
       id="proceso"
-      className="bg-[var(--heytrama-bone)] py-24 heytrama-visual-scope"
       aria-labelledby="process-heading"
+      className="process home-section home-section-joined heytrama-visual-scope"
     >
-      <div className="container-trama">
-        <header className="mb-10 md:mb-12 max-w-2xl">
-          <p className="font-mono text-micro font-medium uppercase tracking-[0.01em] text-[var(--heytrama-charcoal)]">
-            Proceso de trabajo
-          </p>
-          <h2
-            id="process-heading"
-            className="h-section mt-4 font-normal text-foreground"
-          >
-            De la necesidad a una solución funcionando.
-          </h2>
-        </header>
-
-        <div
-          ref={gridRef}
-          className="methodology-bento-grid"
-        >
-          {steps.map((step, index) => (
-            <article
-              key={step.name}
-              data-bento-reveal
-              style={{ "--stagger": `${index * 80}ms` } as CSSProperties}
-              className={`methodology-bento-card ${step.layout} flex min-w-0 flex-col bg-[var(--heytrama-neutral-100)]`}
-            >
-              <div className="methodology-card-inner flex flex-1 flex-col justify-between gap-8">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-heading text-xl font-medium leading-tight tracking-[-0.015em] text-foreground md:text-2xl">
-                    {step.name}
-                  </h3>
-                  <span
-                    className="font-mono text-xs tabular-nums tracking-[0.04em] text-foreground/40"
-                    aria-hidden="true"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-
-                <p className="max-w-[42ch] font-sans text-sm leading-relaxed text-foreground/75 md:text-base">
-                  {step.description}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
+      <div className="process-header">
+        <h2 id="process-heading" className="font-heading">
+          Cómo trabajamos
+        </h2>
+        <p className="nav-wide:hidden">
+          No empezamos por el código. Tocá cada etapa y mirá qué queda resuelto.
+        </p>
+        <p className="hidden nav-wide:block">
+          No empezamos por el código. Antes de programar, los dos sabemos qué
+          vamos a hacer y por qué.
+        </p>
       </div>
 
-      <style dangerouslySetInnerHTML={{ __html: `
-        .methodology-bento-grid {
-          isolation: isolate;
-          grid-template-areas:
-            "step-01 step-01 step-01 step-01 step-01 step-01 step-01 step-02 step-02 step-02 step-02 step-02"
-            "step-03 step-03 step-03 step-03 step-03 step-04 step-04 step-04 step-04 step-04 step-04 step-04";
-          display: grid;
-          min-height: 516px;
-          grid-template-columns: repeat(12, minmax(0, 1fr));
-          grid-template-rows: repeat(2, minmax(254px, 1fr));
-          gap: 8px;
-          --puzzle-tab-size: 36px;
-          --puzzle-tab-offset: -26px;
-          --puzzle-tab-clip: 9px;
-          --puzzle-socket-size: 52px;
-          --puzzle-socket-offset: -26px;
-          --puzzle-socket-clip: 25px;
-        }
-
-        .methodology-step-01 { grid-area: step-01; }
-        .methodology-step-02 { grid-area: step-02; }
-        .methodology-step-03 { grid-area: step-03; }
-        .methodology-step-04 { grid-area: step-04; }
-
-        .methodology-bento-card {
-          position: relative;
-          min-height: 254px;
-          overflow: visible;
-          border: 1px solid var(--heytrama-neutral-200);
-          border-radius: 20px;
-          padding: 40px 44px;
-        }
-
-        .methodology-card-inner {
-          opacity: 0;
-        }
-
-        .methodology-bento-card.is-visible .methodology-card-inner {
-          animation: methodology-bento-enter 420ms var(--ease-standard, ease) both;
-          animation-delay: var(--stagger, 0ms);
-        }
-
-        .methodology-bento-card::before,
-        .methodology-bento-card::after {
-          position: absolute;
-          border-radius: 50%;
-          border: 1px solid var(--heytrama-neutral-200);
-          box-sizing: border-box;
-          content: "";
-          pointer-events: none;
-        }
-
-        .methodology-bento-card::before {
-          z-index: 3;
-          width: var(--puzzle-tab-size);
-          height: var(--puzzle-tab-size);
-          background: var(--heytrama-neutral-100);
-        }
-
-        .methodology-bento-card::after {
-          z-index: 2;
-          width: var(--puzzle-socket-size);
-          height: var(--puzzle-socket-size);
-          background: var(--heytrama-bone);
-        }
-
-        .methodology-step-01 { padding-right: 56px; padding-bottom: 52px; }
-        .methodology-step-01::before { top: 50%; right: var(--puzzle-tab-offset); transform: translateY(-50%); clip-path: inset(-2px -2px -2px var(--puzzle-tab-clip)); }
-        .methodology-step-01::after { right: 50%; bottom: var(--puzzle-socket-offset); transform: translateX(50%); clip-path: inset(-2px -2px var(--puzzle-socket-clip) -2px); }
-
-        .methodology-step-02 { padding-bottom: 44px; padding-left: 56px; }
-        .methodology-step-02::before { bottom: var(--puzzle-tab-offset); left: 50%; transform: translateX(-50%); clip-path: inset(var(--puzzle-tab-clip) -2px -2px -2px); }
-        .methodology-step-02::after { top: 50%; left: var(--puzzle-socket-offset); transform: translateY(-50%); clip-path: inset(-2px -2px -2px var(--puzzle-socket-clip)); }
-
-        .methodology-step-03 { padding-top: 44px; padding-right: 56px; }
-        .methodology-step-03::before { top: var(--puzzle-tab-offset); left: 70%; transform: translateX(-50%); clip-path: inset(-2px -2px var(--puzzle-tab-clip) -2px); }
-        .methodology-step-03::after { top: 50%; right: var(--puzzle-socket-offset); transform: translateY(-50%); clip-path: inset(-2px var(--puzzle-socket-clip) -2px -2px); }
-
-        .methodology-step-04 { padding-top: 52px; padding-left: 48px; }
-        .methodology-step-04::before { top: 50%; left: var(--puzzle-tab-offset); transform: translateY(-50%); clip-path: inset(-2px var(--puzzle-tab-clip) -2px -2px); }
-        .methodology-step-04::after { top: var(--puzzle-socket-offset); left: 64.2857%; transform: translateX(-50%); clip-path: inset(var(--puzzle-socket-clip) -2px -2px -2px); }
-
-        @keyframes methodology-bento-enter {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-
-        @media (max-width: 767px) {
-          .methodology-bento-grid {
-            min-height: 410px;
-            grid-template-rows: repeat(2, minmax(200px, 1fr));
-            gap: 6px;
-            --puzzle-tab-size: 22px;
-            --puzzle-tab-offset: -16px;
-            --puzzle-tab-clip: 5px;
-            --puzzle-socket-size: 34px;
-            --puzzle-socket-offset: -18px;
-            --puzzle-socket-clip: 17px;
-          }
-
-          .methodology-bento-card {
-            min-height: 200px;
-            border-radius: 14px;
-            padding: 16px 14px;
-          }
-
-          .methodology-card-inner {
-            gap: 12px;
-          }
-
-          .methodology-bento-card h3 {
-            font-size: 16px;
-          }
-
-          .methodology-bento-card p {
-            font-size: 12px;
-            line-height: 1.45;
-          }
-
-          .methodology-step-01 { padding-right: 18px; padding-bottom: 24px; }
-          .methodology-step-02 { padding-bottom: 18px; padding-left: 22px; }
-          .methodology-step-03 { padding-top: 18px; padding-right: 22px; }
-          .methodology-step-04 { padding-top: 24px; padding-left: 18px; }
-        }
-
-        @media (min-width: 375px) and (max-width: 767px) {
-          .methodology-bento-card {
-            padding: 20px 18px;
-          }
-
-          .methodology-bento-card h3 {
-            font-size: 18px;
-          }
-
-          .methodology-bento-card p {
-            font-size: 13px;
-            line-height: 1.5;
-          }
-
-          .methodology-step-01 { padding-right: 22px; padding-bottom: 26px; }
-          .methodology-step-02 { padding-bottom: 20px; padding-left: 24px; }
-          .methodology-step-03 { padding-top: 20px; padding-right: 24px; }
-          .methodology-step-04 { padding-top: 26px; padding-left: 22px; }
-        }
-
-        @media (min-width: 768px) and (max-width: 1023px) {
-          .methodology-bento-grid {
-            min-height: 500px;
-            grid-template-rows: repeat(2, minmax(246px, 1fr));
-          }
-
-          .methodology-bento-card {
-            padding: 32px;
-          }
-
-          .methodology-step-01 { padding-right: 48px; padding-bottom: 48px; }
-          .methodology-step-02 { padding-bottom: 32px; padding-left: 48px; }
-          .methodology-step-03 { padding-top: 32px; padding-right: 48px; }
-          .methodology-step-04 { padding-top: 48px; padding-left: 32px; }
-        }
-
-        @media (min-width: 1024px) {
-          .methodology-bento-grid {
-            min-height: 516px;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .methodology-bento-card,
-          .methodology-card-inner {
-            opacity: 1 !important;
-            animation: none !important;
-            transition: none !important;
-            transform: none !important;
-          }
-        }
-      ` }} />
+      <StepsStrip />
+      <StepsAccordion />
     </section>
   );
 }

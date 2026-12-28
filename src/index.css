@@ -1571,3 +1571,307 @@ section.featured-project {
     --gutter: 20px;
   }
 }
+
+/* ---------- Cómo trabajamos ---------- */
+
+.process {
+  --gutter: 24px;
+
+  background: var(--heytrama-bone);
+  color: var(--heytrama-charcoal);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* Al llegar desde el menú, el título queda a la altura de Cuore. */
+section.process {
+  scroll-margin-top: calc(-48px - var(--home-air));
+}
+
+.process-header {
+  padding-inline: var(--gutter);
+}
+
+.process-header h2 {
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.process-header p {
+  margin-top: 20px;
+}
+
+.process-piece {
+  position: relative;
+  background: var(--heytrama-piece);
+}
+
+.process-piece:last-child {
+  background: var(--heytrama-charcoal);
+  color: var(--heytrama-bone);
+}
+
+/* Cada pieza va por encima de la siguiente para que se vea su lengua. */
+.process-piece:nth-child(1) {
+  z-index: 4;
+}
+
+.process-piece:nth-child(2) {
+  z-index: 3;
+}
+
+.process-piece:nth-child(3) {
+  z-index: 2;
+}
+
+.process-piece h3,
+.process-outcome {
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.process-outcome {
+  text-wrap: balance;
+}
+
+.process-tongue {
+  position: absolute;
+  top: 100%;
+  left: 78%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.process-tongue > g {
+  transform: rotate(-90deg);
+}
+
+.process-tongue > g > path {
+  fill: var(--heytrama-bone);
+}
+
+.process-tongue > g > g {
+  fill: var(--heytrama-piece);
+}
+
+.process-steps {
+  --body-height: 224px;
+
+  display: grid;
+  gap: 3px;
+  margin: 44px 0 0 var(--gutter);
+}
+
+.process-steps .process-piece {
+  border-radius: 20px 0 0 20px;
+}
+
+.process-steps button {
+  display: block;
+  width: 100%;
+  height: 76px;
+  border-radius: inherit;
+  padding-left: 24px;
+  font-size: 28px;
+  line-height: 1.1;
+  text-align: left;
+}
+
+.process-steps h3 {
+  border-radius: inherit;
+}
+
+.process-steps button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+}
+
+.process-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 420ms cubic-bezier(0.3, 0.7, 0, 1),
+    visibility 420ms;
+}
+
+.is-open > .process-content {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.process-content > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Alto fijo: las cuatro miden lo mismo abiertas y la página no salta. */
+.process-body {
+  display: flex;
+  height: var(--body-height);
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px 24px 40px;
+}
+
+.process-steps .process-outcome {
+  font-size: 29px;
+  line-height: 1.2;
+}
+
+@media (max-width: 359px) {
+  .process {
+    --gutter: 20px;
+  }
+
+  .process-steps {
+    --body-height: 246px;
+  }
+
+  .process-steps .process-outcome {
+    font-size: 27px;
+  }
+}
+
+@media (min-width: 700px) {
+  .process {
+    --gutter: 40px;
+
+    font-size: 19px;
+  }
+
+  .process-header h2 {
+    font-size: 56px;
+  }
+
+  .process-header p {
+    max-width: 440px;
+  }
+
+  .process-steps {
+    --body-height: 178px;
+
+    margin-top: 64px;
+  }
+
+  .process-steps button {
+    height: 92px;
+    padding-left: 36px;
+    font-size: 36px;
+  }
+
+  .process-body {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    padding: 4px 36px 44px;
+  }
+
+  .process-steps .process-outcome {
+    align-self: end;
+    font-size: 38px;
+    line-height: 1.1;
+  }
+}
+
+@media (min-width: 1000px) {
+  .process {
+    --gutter: min(6vw, 116px);
+  }
+
+  .process-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .process-header h2 {
+    font-size: clamp(52px, 4.45vw, 80px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .process-header p {
+    flex: 0 0 440px;
+    margin-top: 0;
+    font-size: 21px;
+    line-height: 1.5;
+  }
+
+  .process-strip {
+    /* Del borde de abajo al centro de la lengua, que es el del resultado. */
+    --joint: clamp(70px, 5.9vw, 112px);
+
+    display: grid;
+    height: clamp(372px, 28.5vw, 520px);
+    grid-template-columns: 1.65fr repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    margin: clamp(72px, 6.6vw, 124px) 0 0 var(--gutter);
+  }
+
+  .process-strip .process-piece {
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    padding: clamp(36px, 3.05vw, 58px) 12px 0 max(42px, 3.6vw);
+    font-size: clamp(16px, 1.25vw, 21px);
+  }
+
+  .process-strip .process-piece:first-child {
+    border-radius: 28px 20px 20px 28px;
+    padding-inline: clamp(32px, 3.05vw, 58px);
+    font-size: clamp(18px, 1.46vw, 25px);
+  }
+
+  .process-strip .process-piece:last-child {
+    border-radius: 20px 0 0 20px;
+  }
+
+  .process-strip h3 {
+    font-size: clamp(25px, 2.22vw, 40px);
+    line-height: 1.12;
+  }
+
+  .process-piece:first-child h3 {
+    font-size: clamp(43px, 3.89vw, 70px);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .process-description {
+    margin-top: 14px;
+    text-wrap: pretty;
+  }
+
+  .process-strip .process-outcome {
+    display: flex;
+    height: calc(2 * var(--joint));
+    align-items: center;
+    margin-top: auto;
+    font-size: clamp(19px, 1.74vw, 31px);
+    line-height: 1.2;
+  }
+
+  .process-strip .process-piece:first-child .process-outcome {
+    font-size: clamp(26px, 2.29vw, 41px);
+  }
+
+  .process-strip .process-tongue {
+    top: auto;
+    bottom: var(--joint);
+    left: 100%;
+  }
+
+  .process-strip .process-tongue > g {
+    transform: rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-content {
+    transition: none;
+  }
+}
