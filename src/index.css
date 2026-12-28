@@ -53,7 +53,6 @@
   --heytrama-text-label: #A8A39A;
 }
 
-#preguntas.heytrama-visual-scope > .heytrama-decorative-background,
 #contacto.heytrama-visual-scope > .heytrama-decorative-background {
   display: none;
 }
@@ -1572,15 +1571,22 @@ section.featured-project {
   }
 }
 
-/* ---------- Cómo trabajamos ---------- */
+/* ---------- Cómo trabajamos y Preguntas ---------- */
 
-.process {
+/* Se leen como un solo bloque: mismo margen, misma grilla, mismo fondo. */
+.process,
+.questions {
   --gutter: 24px;
+  --union: 68px;
 
   background: var(--heytrama-bone);
   color: var(--heytrama-charcoal);
   font-size: 17px;
   line-height: 1.5;
+}
+
+section.process {
+  padding-bottom: 0;
 }
 
 /* Al llegar desde el menú, el título queda a la altura de Cuore. */
@@ -1722,7 +1728,8 @@ section.process {
 }
 
 @media (max-width: 359px) {
-  .process {
+  .process,
+  .questions {
     --gutter: 20px;
   }
 
@@ -1736,8 +1743,10 @@ section.process {
 }
 
 @media (min-width: 700px) {
-  .process {
+  .process,
+  .questions {
     --gutter: 40px;
+    --union: 96px;
 
     font-size: 19px;
   }
@@ -1777,8 +1786,19 @@ section.process {
 }
 
 @media (min-width: 1000px) {
-  .process {
+  .process,
+  .questions {
     --gutter: min(6vw, 116px);
+    --union: max(104px, 46px + 5.42vw);
+    --piece-inset: max(42px, 3.6vw);
+  }
+
+  .process-strip,
+  .questions-grid {
+    display: grid;
+    grid-template-columns: 1.65fr repeat(3, minmax(0, 1fr));
+    column-gap: 3px;
+    margin-left: var(--gutter);
   }
 
   .process-header {
@@ -1805,18 +1825,15 @@ section.process {
     /* Del borde de abajo al centro de la lengua, que es el del resultado. */
     --joint: clamp(70px, 5.9vw, 112px);
 
-    display: grid;
     height: clamp(372px, 28.5vw, 520px);
-    grid-template-columns: 1.65fr repeat(3, minmax(0, 1fr));
-    gap: 3px;
-    margin: clamp(72px, 6.6vw, 124px) 0 0 var(--gutter);
+    margin-top: clamp(72px, 6.6vw, 124px);
   }
 
   .process-strip .process-piece {
     display: flex;
     flex-direction: column;
     border-radius: 20px;
-    padding: clamp(36px, 3.05vw, 58px) 12px 0 max(42px, 3.6vw);
+    padding: clamp(36px, 3.05vw, 58px) 12px 0 var(--piece-inset);
     font-size: clamp(16px, 1.25vw, 21px);
   }
 
@@ -1872,6 +1889,178 @@ section.process {
 
 @media (prefers-reduced-motion: reduce) {
   .process-content {
+    transition: none;
+  }
+}
+
+/* ---------- Preguntas ---------- */
+
+section.questions {
+  scroll-margin-top: calc(-48px - var(--union));
+  padding-top: var(--union);
+}
+
+.questions-face {
+  --face: min(63vw, 266px);
+
+  width: var(--face);
+  height: var(--face);
+  margin-left: calc(var(--face) * -0.218);
+}
+
+.questions-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.questions-face svg > g {
+  transition: transform 480ms cubic-bezier(0.3, 0.7, 0, 1);
+}
+
+/* Pensando se corre hacia adentro: los tres puntos entran enteros. */
+.questions-face [data-gesto="piensa"] > g {
+  transform: translateX(39px);
+}
+
+.questions-face [data-gesto="guina"] > g {
+  transform: translate(9px, 2px);
+}
+
+.questions-text {
+  padding: 40px var(--gutter) 0;
+}
+
+.questions-stack {
+  display: grid;
+  grid-template-rows: auto auto;
+}
+
+.questions-item {
+  display: grid;
+  grid-area: 1 / 1 / span 2 / auto;
+  grid-template-rows: subgrid;
+}
+
+.questions-item > * {
+  visibility: hidden;
+}
+
+.questions-item.is-current > h3,
+.questions-item.is-answered > .questions-answer {
+  visibility: visible;
+}
+
+.questions-item h3 {
+  align-self: end;
+  color: var(--heytrama-neutral-600);
+  font-size: clamp(21px, 6.5vw, 26px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.questions-reply {
+  margin-top: 12px;
+  font-size: clamp(30px, 9.35vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.questions-detail {
+  max-width: 23em;
+  margin-top: 14px;
+  text-wrap: pretty;
+}
+
+.questions button {
+  height: 58px;
+  margin-top: 34px;
+  border-radius: 16px;
+  padding-inline: 32px;
+  background: var(--heytrama-charcoal);
+  color: var(--heytrama-bone);
+  font-size: 19px;
+}
+
+.questions button:focus-visible {
+  outline: 2px solid var(--heytrama-charcoal);
+  outline-offset: 4px;
+}
+
+@media (min-width: 700px) {
+  .questions-grid {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .questions-face {
+    --face: 45.2vw;
+
+    flex: none;
+    margin-left: calc(var(--face) * -0.264);
+  }
+
+  .questions-text {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 40px 0 9.6vw;
+  }
+
+  .questions-item {
+    display: block;
+  }
+
+  .questions-reply {
+    margin-top: 18px;
+    font-size: 45px;
+  }
+
+  .questions-detail {
+    margin-top: 24px;
+  }
+
+  .questions button {
+    margin-top: clamp(76px, 7vw, 134px);
+  }
+}
+
+@media (min-width: 1000px) {
+  .questions-grid {
+    display: grid;
+  }
+
+  .questions-face {
+    --face: clamp(426px, 41.7vw, 770px);
+
+    min-width: 0;
+    margin-left: calc(var(--face) * -0.218 - var(--gutter));
+  }
+
+  /* Arranca en la línea del texto de «Estructurar». */
+  .questions-text {
+    grid-column: 2 / -1;
+    align-self: center;
+    padding: 0 40px 0 var(--piece-inset);
+  }
+
+  .questions-item h3 {
+    font-size: clamp(28px, 2.3vw, 41px);
+  }
+
+  .questions-reply {
+    font-size: clamp(56px, 7.2vw - 16px, 113px);
+  }
+
+  .questions-detail {
+    font-size: clamp(19.5px, 1.46vw, 24.5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .questions-face svg > g {
     transition: none;
   }
 }

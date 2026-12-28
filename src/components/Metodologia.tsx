@@ -110,7 +110,7 @@ export default function Metodologia() {
     <section
       id="proceso"
       aria-labelledby="process-heading"
-      className="process home-section home-section-joined heytrama-visual-scope"
+      className="process home-section heytrama-visual-scope"
     >
       <div className="process-header">
         <h2 id="process-heading" className="font-heading">
