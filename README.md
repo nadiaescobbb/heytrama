@@ -1,125 +1,97 @@
 # HeyTrama
 
-Sitio institucional de **HeyTrama**, estudio independiente que trabaja entre estrategia digital, diseño de producto y desarrollo frontend.
-
-El proyecto presenta los servicios del estudio, su metodología de trabajo, proyectos y canales de contacto.
+Sitio de **HeyTrama**, estudio independiente de diseño y desarrollo de sitios web, aplicaciones y software a medida en Argentina.
 
 **Web:** https://www.heytrama.com
-**Repositorio:** https://github.com/nadiaescobbb/heytrama
 
 ## Stack
 
-- React 18
-- TypeScript 5
+- React 18, TypeScript 5 y React Router 6
 - Vite 8
-- Tailwind CSS 3
-- React Router 6
-- Motion
+- Tailwind CSS 3 y Motion
 - Vitest y React Testing Library
-- ESLint
-- Husky y Commitlint
-
-## Funcionalidades
-
-- Sitio institucional responsive.
-- Navegación mediante React Router.
-- Carga diferida de determinadas páginas.
-- Listado de proyectos administrado desde datos estructurados.
-- Integración con Google Analytics 4 mediante variable de entorno.
-- Botón de contacto por WhatsApp.
-- Prerender estático de la página principal.
-
-## Arquitectura
-
-La aplicación separa páginas, componentes reutilizables, datos y utilidades.
-
-Rutas principales:
-
-| Ruta | Contenido |
-|---|---|
-| `/` | Página principal |
-| `/proyectos` | Listado de proyectos |
-| `*` | Página no encontrada |
-
-La ruta `/__preview/mascota` está disponible únicamente en desarrollo.
-
-### Prerenderizado
-
-El proceso de build incluye un prerender estático de la página principal mediante `renderToString` y `StaticRouter`.
-
-No implementa SSR completo ni genera HTML independiente para todas las rutas.
-
-## Sistema de diseño
-
-Los tokens visuales se centralizan en `src/index.css` y utilizan valores HSL.
-
-- **Colores principales:** bone y charcoal.
-- **Títulos:** Fraunces.
-- **Texto general:** Aventa.
-- **Etiquetas y detalles técnicos:** Orlean.
-
-Las fuentes se cargan localmente en formato WOFF2.
-
-## Proyectos
-
-Los datos se centralizan en `src/data/projects.ts`.
-
-| Proyecto | Tipo | Estado |
-|---|---|---|
-| FAMVAR | Catálogo y tienda online | En desarrollo |
-| CUORE | Catálogo y experiencia digital | En desarrollo |
+- ESLint, Husky y Commitlint
 
 ## Instalación
 
-Requisitos: Node.js y npm.
+Requiere Node.js 20.19, 22.12 o 24 en adelante.
 
 ```bash
 git clone https://github.com/nadiaescobbb/heytrama.git
 cd heytrama
 npm install
-```
-
-Iniciar el servidor local:
-
-```bash
 npm run dev
 ```
 
-Vite utiliza el puerto `8080`.
+El sitio queda en `http://localhost:8080`.
+
+El formulario de contacto envía consultas reales también en desarrollo. Para probarlo, simulá el envío.
 
 ## Comandos
 
 | Comando | Descripción |
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Compilación y prerender |
-| `npm run build:dev` | Build en modo development |
-| `npm run preview` | Previsualización del build |
+| `npm run build` | Compilación y prerender en `dist/` |
+| `npm run build:dev` | Compilación en modo development, sin prerender |
+| `npm run preview` | Vista previa de la compilación |
 | `npm run lint` | Análisis estático |
-| `npm test` | Ejecución de tests |
+| `npm test` | Tests |
 | `npm run test:watch` | Tests en modo watch |
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `src/pages` | Páginas |
+| `src/components` | Secciones y componentes |
+| `src/data` | Servicios y proyectos |
+| `src/lib` | SEO y utilidades |
+| `src/bot` | Motor de la cara animada |
+| `src/test` | Tests del sitio |
+| `scripts` | Prerender |
+| `public` | Imágenes, video y tipografías |
+
+## Rutas
+
+| Ruta | Contenido |
+|---|---|
+| `/` | Página principal |
+| `/diseno-desarrollo-web` | Diseño y desarrollo web |
+| `/software-aplicaciones` | Software y aplicaciones |
+| `/proyectos` | Proyectos |
+| `*` | Página no encontrada |
+
+`npm run build` genera el HTML de las cuatro primeras, con su título, descripción y datos estructurados, a partir de `src/lib/seo.ts`. Si se agrega una ruta, hay que sumarla ahí y en `public/sitemap.xml`.
+
+`/__preview/mascota` existe solo en desarrollo.
+
+## Diseño
+
+Los tokens y los estilos de la home están en `src/index.css`.
+
+- **Colores:** Bone `#FBFBFA`, tinta `#141312` y pieza `#E9E7E2`.
+- **Títulos:** Fraunces.
+- **Textos:** Aventa.
+
+Las tipografías se sirven desde `public/fonts` en WOFF2.
 
 ## Variables de entorno
 
-La integración con Google Analytics 4 utiliza:
+| Variable | Uso |
+|---|---|
+| `VITE_GA_MEASUREMENT_ID` | Identificador de Google Analytics 4. Es opcional: sin él no se registran visitas. |
 
-```env
-VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
-```
+Las variables con prefijo `VITE_` quedan visibles en el navegador: no deben contener secretos.
 
-La variable es opcional. Sin un identificador configurado, Analytics no registra visitas.
+## Commits y despliegue
 
-Las variables con prefijo `VITE_` quedan expuestas en el código del navegador. No deben contener secretos ni credenciales privadas.
+Los commits siguen Conventional Commits, con los tipos y alcances de `.commitlintrc.json`. Los tests corren antes de cada commit; GitHub Actions corre lint, build y tests en cada push.
 
-## Build
+El sitio se despliega en Vercel.
 
-```bash
-npm run build
-```
+## Licencia
 
-El resultado se genera en `dist/`. El proyecto utiliza Vercel para el despliegue.
+© 2026 Nadia Escobar / HeyTrama. Todos los derechos reservados; ver `LICENSE`.
 
-## Autoría
-
-**Nadia Escobar**
-Estrategia digital y desarrollo frontend.
+El motor de `src/bot` es de Jérémy Perret y se usa bajo licencia MIT; ver `src/bot/LICENSE`.
