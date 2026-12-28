@@ -3,15 +3,14 @@ import { useEffect } from "react";
 
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { setSeo } from "@/lib/seo";
+import { NOT_FOUND_SEO, setSeo } from "@/lib/seo";
 
 const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
     setSeo({
-      title: "Página no encontrada — HeyTrama",
-      description: "La página que buscás no existe o ya no está disponible.",
+      ...NOT_FOUND_SEO,
       path: location.pathname,
       noindex: true,
     });

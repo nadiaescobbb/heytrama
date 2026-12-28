@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { setSeo } from "@/lib/seo";
+import { ROUTE_SEO, setSeo, SHARE_IMAGE } from "@/lib/seo";
 
 describe("setSeo", () => {
   beforeEach(() => {
@@ -106,15 +106,27 @@ describe("setSeo", () => {
     ).toBe("HeyTrama");
   });
 
-  it("removes image meta tags when none is provided", () => {
+  it("uses the share image when none is provided", () => {
     setSeo({ title: "X", description: "X" });
 
-    expect(
-      document.querySelector('meta[property="og:image"]'),
-    ).toBeNull();
-    expect(
-      document.querySelector('meta[name="twitter:image"]'),
-    ).toBeNull();
+    for (const selector of [
+      'meta[property="og:image"]',
+      'meta[name="twitter:image"]',
+    ]) {
+      expect(document.querySelector(selector)?.getAttribute("content")).toBe(
+        SHARE_IMAGE,
+      );
+    }
+  });
+
+  it("keeps route titles and descriptions unique and short enough for Google", () => {
+    const routes = Object.values(ROUTE_SEO);
+
+    expect(new Set(routes.map((route) => route.title)).size).toBe(routes.length);
+    for (const { title, description } of routes) {
+      expect(title.length).toBeLessThanOrEqual(60);
+      expect(description.length).toBeLessThanOrEqual(160);
+    }
   });
 
   it("uses custom image when provided", () => {

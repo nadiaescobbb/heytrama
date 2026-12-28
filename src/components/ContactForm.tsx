@@ -7,6 +7,7 @@ import {
   type InvalidEvent,
 } from "react";
 import { waLink } from "@/data/projects";
+import { trackEvent } from "@/lib/analytics";
 
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/tramapriv@gmail.com";
 
@@ -159,6 +160,11 @@ export const ContactForm = () => {
         throw new Error(data.message || "No se pudo enviar el formulario.");
       }
 
+      trackEvent("generate_lead", {
+        page_path: window.location.pathname,
+        service,
+        budget: budget || "Sin indicar",
+      });
       setSent(true);
     } catch (err) {
       console.error("Error al enviar el formulario:", err);

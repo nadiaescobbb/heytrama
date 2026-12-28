@@ -1,6 +1,8 @@
 export const SITE_URL = "https://www.heytrama.com";
 export const SITE_NAME = "HeyTrama";
 export const CONTACT_EMAIL = "tramapriv@gmail.com";
+/** Imagen que muestran WhatsApp y las redes al compartir un enlace. */
+export const SHARE_IMAGE = `${SITE_URL}/assets/compartir.png`;
 export const INSTAGRAM_URL = "https://instagram.com/heytrama";
 
 export type SeoRouteKey =
@@ -36,16 +38,16 @@ export type RouteSeoConfig = {
 export const ROUTE_SEO: Record<SeoRouteKey, RouteSeoConfig> = {
   "/": {
     path: "/",
-    title: "HeyTrama — Diseño y desarrollo web y software en Argentina",
+    title: "Diseño y desarrollo de páginas web en Argentina | HeyTrama",
     description:
-      "En HeyTrama diseñamos y desarrollamos sitios web, aplicaciones y software a medida para negocios, profesionales y organizaciones.",
+      "Diseñamos y desarrollamos páginas web, tiendas online y software a medida para negocios y profesionales de Argentina. Contanos qué necesitás resolver.",
     priority: "1.0",
   },
   "/diseno-desarrollo-web": {
     path: "/diseno-desarrollo-web",
-    title: "Diseño y desarrollo web — HeyTrama",
+    title: "Diseño de páginas web y tiendas online | HeyTrama",
     description:
-      "Diseño y desarrollo de sitios web, landing pages, tiendas y catálogos online y rediseño web para negocios y profesionales.",
+      "Diseño de páginas web, landing pages, tiendas y catálogos online, y rediseño de sitios para negocios y profesionales de Argentina.",
     priority: "0.9",
     breadcrumbLabel: "Diseño y desarrollo web",
     service: {
@@ -57,9 +59,9 @@ export const ROUTE_SEO: Record<SeoRouteKey, RouteSeoConfig> = {
   },
   "/software-aplicaciones": {
     path: "/software-aplicaciones",
-    title: "Software y aplicaciones web — HeyTrama",
+    title: "Desarrollo de software a medida y apps web | HeyTrama",
     description:
-      "Desarrollo de aplicaciones web, sistemas y herramientas internas, software a medida, plataformas educativas y productos digitales interactivos.",
+      "Desarrollo de software a medida, aplicaciones web, sistemas internos y plataformas educativas para negocios y organizaciones de Argentina.",
     priority: "0.9",
     breadcrumbLabel: "Software y aplicaciones",
     service: {
@@ -71,12 +73,17 @@ export const ROUTE_SEO: Record<SeoRouteKey, RouteSeoConfig> = {
   },
   "/proyectos": {
     path: "/proyectos",
-    title: "Proyectos — HeyTrama | Diseño web y software",
+    title: "Proyectos de diseño web y desarrollo | HeyTrama",
     description:
       "Proyectos de diseño y desarrollo web, catálogos digitales y aplicaciones realizados por HeyTrama.",
     priority: "0.8",
     breadcrumbLabel: "Proyectos",
   },
+};
+
+export const NOT_FOUND_SEO = {
+  title: "Página no encontrada | HeyTrama",
+  description: "La página que buscás no existe o ya no está disponible.",
 };
 
 export const buildStructuredData = (
@@ -187,10 +194,6 @@ const setMeta = (
   element.setAttribute(attribute, value);
 };
 
-const removeMeta = (selector: string) => {
-  document.head.querySelector(selector)?.remove();
-};
-
 const setJsonLd = (data: Record<string, unknown>) => {
   const existing = document.head.querySelectorAll(
     'script[type="application/ld+json"]',
@@ -214,8 +217,8 @@ export const setSeo = ({
   title,
   description,
   path = "/",
-  image,
-  imageAlt = "HeyTrama — Diseño y desarrollo web y software.",
+  image = SHARE_IMAGE,
+  imageAlt = "Primero entendemos el problema. HeyTrama.",
   ogDescription,
   noindex = false,
   jsonLd,
@@ -241,17 +244,10 @@ export const setSeo = ({
   setMeta('meta[property="og:url"]', "content", url);
   setMeta('meta[property="og:type"]', "content", "website");
   setMeta('meta[property="og:site_name"]', "content", "HeyTrama");
-  if (image) {
-    setMeta('meta[property="og:image"]', "content", image);
-    setMeta('meta[property="og:image:alt"]', "content", imageAlt);
-    setMeta('meta[name="twitter:card"]', "content", "summary_large_image");
-    setMeta('meta[name="twitter:image"]', "content", image);
-  } else {
-    removeMeta('meta[property="og:image"]');
-    removeMeta('meta[property="og:image:alt"]');
-    removeMeta('meta[name="twitter:image"]');
-    setMeta('meta[name="twitter:card"]', "content", "summary");
-  }
+  setMeta('meta[property="og:image"]', "content", image);
+  setMeta('meta[property="og:image:alt"]', "content", imageAlt);
+  setMeta('meta[name="twitter:card"]', "content", "summary_large_image");
+  setMeta('meta[name="twitter:image"]', "content", image);
   setMeta('meta[name="twitter:title"]', "content", title);
   setMeta('meta[name="twitter:description"]', "content", description);
 

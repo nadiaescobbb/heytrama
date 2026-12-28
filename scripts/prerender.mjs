@@ -66,7 +66,7 @@ const applyRouteSeoToHtml = (html, config, siteUrl, jsonLd) => {
 
 try {
   const { render } = await server.ssrLoadModule("/src/entry-server.tsx");
-  const { ROUTE_SEO, SITE_URL, buildStructuredData } =
+  const { NOT_FOUND_SEO, ROUTE_SEO, SITE_URL, buildStructuredData } =
     await server.ssrLoadModule("/src/lib/seo.ts");
   const template = await readFile(templatePath, "utf8");
 
@@ -89,6 +89,23 @@ try {
     await mkdir(path.dirname(outFile), { recursive: true });
     await writeFile(outFile, finalHtml, "utf8");
   }
+
+  // Vercel responde con este archivo y estado 404 cuando la ruta no existe.
+  const notFoundHtml = applyRouteSeoToHtml(
+    template.replace(
+      '<div id="root"></div>',
+      `<div id="root">${render("/404")}</div>`,
+    ),
+    { ...NOT_FOUND_SEO, path: "/404" },
+    SITE_URL,
+    {},
+  )
+    .replace('content="index,follow"', 'content="noindex,follow"')
+    .replace(/\s*<link\s+rel="canonical"[^>]*>/, "")
+    .replace(/\s*<meta\s+property="og:url"[^>]*>/, "")
+    .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, "");
+
+  await writeFile(path.join(distDir, "404.html"), notFoundHtml, "utf8");
 } finally {
   await server.close();
 }

@@ -62,7 +62,7 @@ El formulario de contacto envía consultas reales también en desarrollo. Para p
 | `/proyectos` | Proyectos |
 | `*` | Página no encontrada |
 
-`npm run build` genera el HTML de las cuatro primeras, con su título, descripción y datos estructurados, a partir de `src/lib/seo.ts`. Si se agrega una ruta, hay que sumarla ahí y en `public/sitemap.xml`.
+`npm run build` genera `404.html` y el HTML de las cuatro primeras, con su título, descripción y datos estructurados, a partir de `src/lib/seo.ts`. Si se agrega una ruta, hay que sumarla ahí y en `public/sitemap.xml`.
 
 `/__preview/mascota` existe solo en desarrollo.
 
@@ -74,13 +74,13 @@ Los tokens y los estilos de la home están en `src/index.css`.
 - **Títulos:** Fraunces.
 - **Textos:** Aventa.
 
-Las tipografías se sirven desde `public/fonts` en WOFF2.
+Fraunces y Aventa se sirven desde `public/fonts` en WOFF2; IBM Plex Mono, que usan algunos detalles, se carga desde Google Fonts.
 
 ## Variables de entorno
 
 | Variable | Uso |
 |---|---|
-| `VITE_GA_MEASUREMENT_ID` | Identificador de Google Analytics 4. Es opcional: sin él no se registran visitas. |
+| `VITE_GA_MEASUREMENT_ID` | Identificador de Google Analytics 4. Es opcional: sin él no se registran visitas ni contactos. En producción se carga en Vercel. |
 
 Las variables con prefijo `VITE_` quedan visibles en el navegador: no deben contener secretos.
 

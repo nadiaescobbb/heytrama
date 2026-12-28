@@ -3,12 +3,13 @@ import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
 import ScrollToTop from "./components/ScrollToTop";
+import { trackContactClick, trackEvent } from "./lib/analytics";
 import Index from "./pages/Index";
+import NotFound from "./pages/NotFound";
 import Projects from "./pages/Projects";
 import SoftwareApplications from "./pages/SoftwareApplications";
 import WebDesignDevelopment from "./pages/WebDesignDevelopment";
 
-const NotFound = lazy(() => import("./pages/NotFound"));
 const MascotaPreview = lazy(() => import("./pages/MascotaPreview"));
 
 const loadingFallback = (
@@ -16,12 +17,6 @@ const loadingFallback = (
     Cargando...
   </div>
 );
-
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-  }
-}
 
 const GoogleAnalyticsTracker = () => {
   const location = useLocation();
@@ -32,23 +27,25 @@ const GoogleAnalyticsTracker = () => {
       window.location.hostname,
     );
 
-    if (!measurementId || isLocalhost || typeof window.gtag !== "function") {
-      return;
-    }
+    if (!measurementId || isLocalhost) return;
 
-    window.gtag("event", "page_view", {
+    trackEvent("page_view", {
       page_path: `${location.pathname}${location.search}`,
       page_location: window.location.href,
       page_title: document.title,
     });
   }, [location]);
 
+  useEffect(() => {
+    document.addEventListener("click", trackContactClick);
+    return () => document.removeEventListener("click", trackContactClick);
+  }, []);
+
   return null;
 };
 
 const App = () => (
   <>
-    <GoogleAnalyticsTracker />
     <ScrollToTop />
     <FloatingWhatsApp />
 
@@ -68,6 +65,9 @@ const App = () => (
         )}
       </Routes>
     </Suspense>
+
+    {/* Va al final para registrar el título que ya puso cada página. */}
+    <GoogleAnalyticsTracker />
   </>
 );
 
