@@ -1,17 +1,21 @@
 import { useEffect, useId, useRef, useState } from 'react'
 
 import { BotEngine, type BotFrame, type Look } from '@/bot/engine'
-import { EXPRESSION_BY_ID } from '@/bot/expressions'
+import { EXPRESSION_BY_ID, type BotExpression } from '@/bot/expressions'
 import { RAYON } from '@/bot/repere'
 import { DEFAULT_SHAPE, SHAPE_BY_ID } from '@/bot/skins'
+
+type Mirada = 'reposo' | 'campo' | 'duda' | 'contenta'
 
 interface MascotaTramaProps {
   size?: number
   /**
    * `reposo`: solo el idle.
    * `campo`: mira hacia abajo a la izquierda, al campo sobre el que está apoyada.
+   * `duda`: igual que `campo`, con un ojo entrecerrado.
+   * `contenta`: ojos sonrientes, mirando a su derecha.
    */
-  mirada?: 'reposo' | 'campo'
+  mirada?: Mirada
 }
 
 // Ajustado al círculo: su borde inferior apoya en el borde del SVG.
@@ -23,9 +27,27 @@ const NEUTRAL = EXPRESSION_BY_ID.get('neutre') ?? null
 /** `wander: 1` conserva el movimiento propio del idle mientras mira algo. */
 const FIELD_LOOK: Look = { yaw: -22, pitch: -24, mix: 1, spin: 0, wander: 1 }
 
+const DOUBT = EXPRESSION_BY_ID.get('mefiant') ?? NEUTRAL
+
+/** Los ojos se abren hacia abajo: con la inclinación al revés parece enojada. */
+const HAPPY: BotExpression = {
+  id: 'heureux',
+  gaze: { yaw: 15, pitch: 4, roll: -4 },
+  split: 17,
+  eyes: [
+    { w: 0.28, h: 0.16, tilt: -13, open: 1 },
+    { w: 0.28, h: 0.16, tilt: 13, open: 1 }
+  ]
+}
+
+const expressionFor = (mirada: Mirada) =>
+  mirada === 'duda' ? DOUBT : mirada === 'contenta' ? HAPPY : NEUTRAL
+
+const looksAtField = (mirada: Mirada) => mirada === 'campo' || mirada === 'duda'
+
 /**
- * El idle del motor (respira, mueve apenas la mirada y parpadea) corre siempre,
- * con los mismos ojos. `mirada` solo cambia hacia dónde apunta la cara.
+ * El idle del motor (respira, mueve apenas la mirada y parpadea) corre siempre.
+ * `mirada` cambia hacia dónde apunta la cara y con qué ojos.
  */
 export default function MascotaTrama({
   size = 320,
@@ -35,10 +57,12 @@ export default function MascotaTrama({
 
   const svgRef = useRef<SVGSVGElement | null>(null)
   const engineRef = useRef<BotEngine | null>(null)
+  const clockRef = useRef(0.01)
+  const miradaRef = useRef(mirada)
 
   if (!engineRef.current) {
-    engineRef.current = new BotEngine(RAYON, 'idle', SHAPE, NEUTRAL)
-    if (mirada === 'campo') engineRef.current.setLook(FIELD_LOOK, 0, 0.001)
+    engineRef.current = new BotEngine(RAYON, 'idle', SHAPE, expressionFor(mirada))
+    if (looksAtField(mirada)) engineRef.current.setLook(FIELD_LOOK, 0, 0.001)
   }
 
   const engine = engineRef.current
@@ -50,14 +74,13 @@ export default function MascotaTrama({
 
     let raf = 0
     let last = 0
-    let clock = 0.01
     let visible = true
 
     function tick(ms: number) {
       raf = requestAnimationFrame(tick)
-      clock += last ? Math.min((ms - last) / 1000, 0.064) : 0
+      clockRef.current += last ? Math.min((ms - last) / 1000, 0.064) : 0
       last = ms
-      setFrame(engine.sample(clock))
+      setFrame(engine.sample(clockRef.current))
     }
 
     // Se detiene fuera de pantalla o si la persona pidió menos movimiento.
@@ -85,6 +108,13 @@ export default function MascotaTrama({
       reducedMotion?.removeEventListener('change', update)
     }
   }, [engine])
+
+  useEffect(() => {
+    if (miradaRef.current === mirada) return
+    miradaRef.current = mirada
+    engine.setExpression(expressionFor(mirada), clockRef.current)
+    engine.setLook(looksAtField(mirada) ? FIELD_LOOK : null, clockRef.current)
+  }, [engine, mirada])
 
   return (
     <svg
