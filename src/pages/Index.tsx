@@ -61,7 +61,7 @@ const Index = () => {
 
       {/* ── PREGUNTAS FRECUENTES ─────────────────────────────────── */}
       <section
-        className="relative py-20 md:py-28 bg-[var(--heytrama-bone)] heytrama-visual-scope"
+        className="relative home-section home-section-joined bg-[var(--heytrama-bone)] heytrama-visual-scope"
         id="preguntas"
       >
         {/* Fondo sutil */}
@@ -81,7 +81,7 @@ const Index = () => {
           </Reveal>
 
           <Reveal delay={80}>
-            <h2 className="h-section mt-4 mb-16 font-normal">
+            <h2 className="h-section mt-6 mb-16 md:mb-24 font-normal">
               Antes de empezar.
             </h2>
           </Reveal>
@@ -103,7 +103,7 @@ const Index = () => {
                       aria-expanded={isOpen}
                       aria-controls={contentId}
                       onClick={() => setOpenFaq(isOpen ? null : i)}
-                      className="w-full flex items-center justify-between py-6 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--heytrama-charcoal)] rounded-sm transition-colors"
+                      className="w-full flex items-center justify-between py-7 md:py-9 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--heytrama-charcoal)] rounded-sm transition-colors"
                     >
                       <div className="flex items-baseline gap-4 md:gap-6">
                         <span className="w-12 flex-shrink-0 font-heading text-[40px] font-normal leading-none text-[var(--heytrama-neutral-600)]">
@@ -143,7 +143,7 @@ const Index = () => {
                       }}
                     >
                       <div className="overflow-hidden">
-                        <p className="text-base md:text-lg leading-relaxed text-foreground max-w-2xl font-light pt-1 pb-6 pl-16 md:pl-[72px]">
+                        <p className="text-base md:text-lg leading-relaxed text-foreground max-w-2xl font-light pt-1 pb-8 md:pb-10 pl-16 md:pl-[72px]">
                           {item.body}
                         </p>
                       </div>
@@ -158,7 +158,7 @@ const Index = () => {
 
       {/* ── CONTACTO ─────────────────────────────────────────────── */}
       <section
-        className="relative py-20 md:py-28 bg-[var(--heytrama-bone)] heytrama-visual-scope"
+        className="relative home-section bg-[var(--heytrama-bone)] heytrama-visual-scope"
         id="contacto"
       >
         {/* Fondos adaptativos */}
@@ -177,14 +177,14 @@ const Index = () => {
 
         <div className="relative z-10 mx-auto w-full max-w-[720px] px-6">
           <Reveal>
-            <div className="mb-8">
+            <div className="mb-12 md:mb-20">
               <span className="font-sans text-micro font-medium uppercase text-[var(--heytrama-charcoal)]">
                 CONTACTO
               </span>
-              <h2 className="h-section mt-4 leading-tight font-normal">
+              <h2 className="h-section mt-6 leading-tight font-normal">
                 Contanos qué necesitás resolver.
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-foreground/80">
+              <p className="mt-7 text-base leading-relaxed text-foreground/80">
                 Compartinos tu idea o el problema que querés solucionar.
                 Revisaremos la información para conocer mejor el proyecto y
                 definir cómo podemos ayudarte.
