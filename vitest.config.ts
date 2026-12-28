@@ -12,7 +12,6 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@/ui": path.resolve(import.meta.dirname, "./ui"),
       "@": path.resolve(import.meta.dirname, "./src"),
     },
   },

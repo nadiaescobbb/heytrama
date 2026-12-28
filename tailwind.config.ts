@@ -84,23 +84,6 @@ export default {
         md: "var(--radius-md)",
         lg: "var(--radius-lg)",
       },
-      keyframes: {
-        "slide-up-blur": {
-          from: {
-            opacity: "0",
-            transform: "translateY(40px)",
-            filter: "blur(8px)",
-          },
-          to: {
-            opacity: "1",
-            transform: "translateY(0)",
-            filter: "blur(0)",
-          },
-        },
-      },
-      animation: {
-        "slide-up": "slide-up-blur 1s cubic-bezier(0.2,1,0.3,1) forwards",
-      },
     },
   },
   plugins: [tailwindcssAnimate],

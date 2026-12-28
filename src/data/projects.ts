@@ -36,7 +36,7 @@ export const projects: Project[] = [
       "Responsive",
       "Optimización",
     ],
-    image: "/assets/home-nav.png",
+    image: "/assets/home-nav.webp",
     demoUrl: "https://www.cuorejoyeriayrelojeria.com/",
   },
 ];

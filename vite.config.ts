@@ -18,7 +18,6 @@ export default defineConfig(() => ({
   plugins: [react()],
   resolve: {
     alias: {
-      "@/ui": path.resolve(__dirname, "./ui"),
       "@": path.resolve(__dirname, "./src"),
     },
     dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime"],
