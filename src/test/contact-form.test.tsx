@@ -1,8 +1,9 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ContactForm } from "@/components/ContactForm";
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
@@ -12,8 +13,20 @@ describe("ContactForm", () => {
 
     expect(container.querySelector('input[name="service"]')).toBeRequired();
     expect(container.querySelector('input[name="budget"]')).not.toBeRequired();
-    expect(screen.getByText("¿Qué necesitás? *")).toBeInTheDocument();
-    expect(screen.getByText("Presupuesto estimado")).toBeInTheDocument();
+    expect(
+      screen.getByRole("group", { name: "¿Qué necesitás? *" }),
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("group", { name: "Presupuesto estimado" }))
+        .getAllByRole("radio")
+        .map((radio) => radio.getAttribute("value")),
+    ).toEqual([
+      "Hasta USD 500",
+      "USD 500 a 1.000",
+      "USD 1.000 a 2.000",
+      "Más de USD 2.000",
+      "Necesito orientación",
+    ]);
   });
 
   it("submits without a budget and shows the confirmation", async () => {
@@ -46,6 +59,10 @@ describe("ContactForm", () => {
       await screen.findByText(
         "Recibimos tu consulta. Gracias por contarnos sobre tu proyecto.",
       ),
+    ).toHaveFocus();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Contanos qué necesitás resolver" }),
     ).toBeInTheDocument();
 
     const request = fetchMock.mock.calls[0]?.[1];
@@ -55,6 +72,49 @@ describe("ContactForm", () => {
       budget: "",
     });
   }, 10000);
+
+  it("keeps the form and offers WhatsApp when the submission fails", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof fetch>().mockResolvedValue(
+        new Response(JSON.stringify({ success: "false" }), { status: 200 }),
+      ),
+    );
+    render(<ContactForm />);
+
+    const message = screen.getByLabelText("¿Qué necesitás resolver? *");
+    fireEvent.change(message, {
+      target: { value: "Necesito presentar mi negocio en internet." },
+    });
+    fireEvent.submit(message.closest("form")!);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "No pudimos enviar tu consulta. Intentá nuevamente o escribinos por WhatsApp.",
+    );
+    expect(
+      screen.getByRole("link", { name: "Enviar directamente por WhatsApp" }),
+    ).toBeInTheDocument();
+    expect(message).toHaveValue("Necesito presentar mi negocio en internet.");
+  });
+
+  it("replaces the browser bubble with its own notice for a short message", () => {
+    render(<ContactForm />);
+
+    const message = screen.getByLabelText("¿Qué necesitás resolver? *");
+    Object.defineProperty(message, "validity", {
+      value: { tooShort: true, valid: false },
+    });
+
+    // fireEvent devuelve false cuando se cancela el globo del navegador.
+    expect(fireEvent.invalid(message)).toBe(false);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Contanos un poco más sobre tu proyecto (mínimo 10 caracteres).",
+    );
+
+    fireEvent.change(message, { target: { value: "Ahora cuento algo más" } });
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
 
   it("shows the short-message validation and WhatsApp alternative", async () => {
     render(<ContactForm />);

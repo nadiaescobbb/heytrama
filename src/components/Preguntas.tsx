@@ -122,7 +122,7 @@ export function Preguntas() {
             })}
           </div>
 
-          <button type="button" onClick={handleNext}>
+          <button type="button" className="home-button" onClick={handleNext}>
             Otra pregunta
           </button>
         </div>

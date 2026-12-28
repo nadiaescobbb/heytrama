@@ -1,6 +1,11 @@
 import MascotaTrama from "@/components/MascotaTrama";
-import { useState, type FormEvent } from "react";
-import { Check } from "lucide-react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type InvalidEvent,
+} from "react";
 import { waLink } from "@/data/projects";
 
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/tramapriv@gmail.com";
@@ -34,13 +39,55 @@ const SERVICE_GROUPS = [
 ] as const;
 
 const BUDGET_OPTIONS = [
-  "Hasta USD 250",
-  "USD 251–400",
-  "USD 401–600",
-  "USD 601–1.000",
-  "Más de USD 1.000",
+  "Hasta USD 500",
+  "USD 500 a 1.000",
+  "USD 1.000 a 2.000",
+  "Más de USD 2.000",
   "Necesito orientación",
 ];
+
+const TOO_SHORT_MESSAGE =
+  "Contanos un poco más sobre tu proyecto (mínimo 10 caracteres).";
+
+/** El asterisco viaja con la última palabra: nunca queda solo en otra línea. */
+const RequiredText = ({ children }: { children: string }) => {
+  const words = children.split(" ");
+  const last = words.pop();
+
+  return (
+    <>
+      {words.length > 0 && `${words.join(" ")} `}
+      <span className="whitespace-nowrap">
+        {last}
+        {" "}
+        <span className="contact-asterisk">*</span>
+      </span>
+    </>
+  );
+};
+
+interface OptionProps {
+  name: string;
+  value: string;
+  checked: boolean;
+  onSelect: (value: string) => void;
+  required?: boolean;
+}
+
+const Option = ({ name, value, checked, onSelect, required }: OptionProps) => (
+  <label className="contact-option">
+    <input
+      type="radio"
+      name={name}
+      value={value}
+      checked={checked}
+      onChange={() => onSelect(value)}
+      required={required}
+      className="sr-only"
+    />
+    <span>{value}</span>
+  </label>
+);
 
 export const ContactForm = () => {
   const [name, setName] = useState("");
@@ -53,6 +100,17 @@ export const ContactForm = () => {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isTooShort, setIsTooShort] = useState(false);
+  const confirmationRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (!sent) return;
+    confirmationRef.current?.focus({ preventScroll: true });
+    confirmationRef.current?.scrollIntoView?.({
+      behavior: "instant",
+      block: "center",
+    });
+  }, [sent]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -64,9 +122,8 @@ export const ContactForm = () => {
     const trimmedMessage = message.trim();
 
     if (trimmedMessage.length < 10) {
-      setError(
-        "Contanos un poco más sobre tu proyecto (mínimo 10 caracteres)."
-      );
+      setIsTooShort(true);
+      setError(TOO_SHORT_MESSAGE);
       return;
     }
 
@@ -114,69 +171,85 @@ export const ContactForm = () => {
     }
   };
 
+  // El navegador frena el mensaje corto antes de llegar a handleSubmit: en vez
+  // de su globo, se muestra el mismo aviso del formulario.
+  const handleInvalidMessage = (e: InvalidEvent<HTMLTextAreaElement>) => {
+    const field = e.currentTarget;
+    if (!field.validity.tooShort) return;
+
+    e.preventDefault();
+    setIsTooShort(true);
+    setError(TOO_SHORT_MESSAGE);
+
+    if (!field.form?.querySelector("input:invalid")) field.focus();
+  };
+
   const whatsappMessage = waLink(
     `Hola, soy ${name.trim() || "[Tu Nombre]"} (${email.trim() || "[Email]"}). Quiero consultar sobre ${service || "[Servicio]"} con un presupuesto de ${budget || "[Presupuesto]"}. Detalle: ${message.trim() || "Sin detalle"}`
   );
 
+  const intro = (
+    <div className="contact-row contact-intro">
+      <h2 className="font-heading">Contanos qué necesitás resolver</h2>
+      <p>
+        Compartinos tu idea o el problema que querés solucionar. Revisaremos
+        la información para conocer mejor el proyecto y definir cómo podemos
+        ayudarte.
+      </p>
+    </div>
+  );
+
   if (sent) {
     return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="text-center space-y-4 py-10 bg-transparent p-4"
-      >
-        <div className="w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center mx-auto text-xl font-medium">
-          <Check className="w-6 h-6" />
-        </div>
+      <div>
+        {intro}
 
-        <h3 className="font-heading text-2xl font-medium text-foreground">
-          Recibimos tu consulta. Gracias por contarnos sobre tu proyecto.
-        </h3>
+        <div className="contact-sent">
+          <h3 ref={confirmationRef} tabIndex={-1} className="font-heading">
+            Recibimos tu consulta. Gracias por contarnos sobre tu proyecto.
+          </h3>
+          <div className="contact-sent-face" aria-hidden="true">
+            <MascotaTrama mirada="contenta" />
+          </div>
+        </div>
       </div>
     );
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-8 bg-transparent"
-    >
-      <p className="font-sans text-sm text-foreground">
-        <span aria-hidden="true">*</span> Campo obligatorio
-      </p>
+    <form onSubmit={handleSubmit} className="contact-form">
+      {intro}
 
-      {/* Nombre y datos de contacto */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
-        <div className="space-y-1.5">
-          <label
-            htmlFor="contact-name"
-            className="font-sans text-micro uppercase text-foreground font-medium block"
-          >
-            Nombre y apellido *
-          </label>
+      <div className="contact-row">
+        <p className="contact-required">
+          <span className="contact-asterisk" aria-hidden="true">
+            *
+          </span>{" "}
+          Campo obligatorio
+        </p>
 
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-            autoComplete="name"
-            placeholder="Tu nombre y apellido"
-            className="w-full rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
-          />
-        </div>
-
-        <div className="space-y-8">
-          <div className="space-y-1.5">
-            <label
-              htmlFor="contact-email"
-              className="font-sans text-micro uppercase text-foreground font-medium block"
-            >
-              Email de contacto *
+        <div className="contact-fields">
+          <div>
+            <label htmlFor="contact-name">
+              <RequiredText>Nombre y apellido</RequiredText>
             </label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+              autoComplete="name"
+              placeholder="Tu nombre y apellido"
+              className="contact-field"
+            />
+          </div>
 
+          <div>
+            <label htmlFor="contact-email">
+              <RequiredText>Email de contacto</RequiredText>
+            </label>
             <input
               id="contact-email"
               name="email"
@@ -186,18 +259,12 @@ export const ContactForm = () => {
               required
               autoComplete="email"
               placeholder="tu@email.com"
-              className="w-full rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
+              className="contact-field"
             />
           </div>
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor="contact-whatsapp"
-              className="font-sans text-micro uppercase text-foreground font-medium block"
-            >
-              WhatsApp (opcional)
-            </label>
-
+          <div>
+            <label htmlFor="contact-whatsapp">WhatsApp (opcional)</label>
             <input
               id="contact-whatsapp"
               name="whatsapp"
@@ -206,176 +273,128 @@ export const ContactForm = () => {
               onChange={(e) => setWhatsapp(e.target.value)}
               autoComplete="tel"
               placeholder="+54 9 ..."
-              className="w-full rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
+              className="contact-field"
             />
           </div>
         </div>
       </div>
 
-      {/* Tipo de servicio */}
-      <fieldset className="space-y-5">
-        <legend className="font-sans text-micro uppercase text-foreground font-medium">
-          ¿Qué necesitás? *
+      <fieldset className="contact-row" aria-labelledby="contact-service">
+        <legend id="contact-service" className="contact-question font-heading">
+          <RequiredText>¿Qué necesitás?</RequiredText>
         </legend>
 
-        <div className="space-y-4">
+        <div className="contact-groups">
           {SERVICE_GROUPS.map(({ group, options }) => (
-            <div key={group} className="space-y-2">
-              <p className="font-mono text-xs uppercase tracking-[0.04em] text-muted-foreground">
-                {group}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {options.map((item) => {
-                  const isSelected = service === item;
-
-                  return (
-                    <label key={item} className="cursor-pointer">
-                      <input
-                        type="radio"
-                        name="service"
-                        value={item}
-                        checked={isSelected}
-                        onChange={() => setService(item)}
-                        required
-                        className="peer sr-only"
-                      />
-
-                      <span
-                        className={`inline-flex rounded-full border px-3.5 py-1.5 font-sans text-tag font-medium transition-all duration-300 ease-out peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground ${
-                          isSelected
-                            ? "border-primary bg-primary text-primary-foreground"
-                            : "border-border bg-background text-foreground hover:border-foreground hover:text-foreground"
-                        }`}
-                      >
-                        {item}
-                      </span>
-                    </label>
-                  );
-                })}
+            <div key={group}>
+              <p>{group}</p>
+              <div className="contact-options">
+                {options.map((item) => (
+                  <Option
+                    key={item}
+                    name="service"
+                    value={item}
+                    checked={service === item}
+                    onSelect={setService}
+                    required
+                  />
+                ))}
               </div>
             </div>
           ))}
         </div>
       </fieldset>
 
-      {/* Presupuesto estimado */}
-      <fieldset className="space-y-3">
-        <legend className="font-sans text-micro uppercase text-foreground font-medium">
+      <fieldset className="contact-row" aria-labelledby="contact-budget">
+        <legend id="contact-budget" className="contact-question font-heading">
           Presupuesto estimado
         </legend>
 
-        <div className="flex flex-wrap gap-2">
-          {BUDGET_OPTIONS.map((item) => {
-            const isSelected = budget === item;
-
-            return (
-              <label key={item} className="cursor-pointer">
-                <input
-                  type="radio"
-                  name="budget"
-                  value={item}
-                  checked={isSelected}
-                  onChange={() => setBudget(item)}
-                  className="peer sr-only"
-                />
-
-                <span
-                  className={`inline-flex rounded-full border px-3.5 py-1.5 font-sans text-tag font-medium transition-all duration-300 ease-out peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground ${
-                    isSelected
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-background text-foreground hover:border-foreground hover:text-foreground"
-                  }`}
-                >
-                  {item}
-                </span>
-              </label>
-            );
-          })}
+        <div className="contact-options">
+          {BUDGET_OPTIONS.map((item) => (
+            <Option
+              key={item}
+              name="budget"
+              value={item}
+              checked={budget === item}
+              onSelect={setBudget}
+            />
+          ))}
         </div>
       </fieldset>
 
-      {/* Detalle del proyecto */}
-      <div>
-        <div className="flex items-end justify-between gap-4">
-          <label
-            htmlFor="contact-message"
-            className="pb-1.5 font-sans text-micro uppercase text-foreground font-medium block"
-          >
-            ¿Qué necesitás resolver? *
-          </label>
-
-          {/* Apoyada en el borde del campo, mirando lo que se escribe. */}
-          <span
-            className="pointer-events-none mr-6 block shrink-0 md:mr-10"
-            aria-hidden="true"
-          >
-            <MascotaTrama size={88} mirada="campo" />
-          </span>
-        </div>
-
-        <textarea
-          id="contact-message"
-          name="message"
-          value={message}
-          onChange={(e) => {
-            setMessage(e.target.value);
-
-            if (error) {
-              setError("");
-            }
-          }}
-          rows={4}
-          required
-          minLength={10}
-          maxLength={2000}
-          placeholder="Contanos qué hace tu negocio u organización, qué proyecto tenés en mente o qué te gustaría mejorar. No hace falta que tengas todo definido."
-          className="w-full resize-none rounded-md border border-border bg-background/70 px-3 py-2.5 text-[15px] font-sans text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background md:text-sm"
-        />
-
-        <p className="mt-1.5 text-xs text-muted-foreground text-right font-sans">
-          {message.length}/2000
-        </p>
-      </div>
-
-      {/* Error y alternativa por WhatsApp */}
-      {error && (
-        <div className="space-y-2 pt-2">
-          <p
-            role="alert"
-            aria-live="assertive"
-            className="border-l-2 border-foreground pl-3 text-[15px] md:text-sm text-foreground font-sans font-medium"
-          >
-            {error}
-          </p>
-
-          <a
-            href={whatsappMessage}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[15px] md:text-sm font-sans font-medium underline text-foreground hover:text-[var(--heytrama-neutral-600)] transition-colors"
-          >
-            <span>Enviar directamente por WhatsApp</span>
-          </a>
-        </div>
-      )}
-
-      <div className="space-y-3">
-        {/* Botón de envío */}
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          aria-busy={isSubmitting}
-          className="btn-primary-trama group w-full justify-center px-5 py-3.5 font-sans text-btn font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-60"
+      <div className="contact-row contact-message">
+        <label
+          htmlFor="contact-message"
+          className="contact-question font-heading"
         >
           <span>
-            {isSubmitting ? "Enviando..." : "Enviar consulta"}
+            <RequiredText>¿Qué necesitás resolver?</RequiredText>
           </span>
-        </button>
+        </label>
 
-        <p className="text-xs leading-relaxed text-muted-foreground font-sans">
-          La información enviada se utiliza únicamente para responder tu consulta
-          y evaluar el proyecto.
-        </p>
+        <div className="contact-message-field">
+          {/* Apoyada en el borde del campo, mirando lo que se escribe. */}
+          <span className="contact-face" aria-hidden="true">
+            <MascotaTrama mirada={isTooShort ? "duda" : "campo"} />
+          </span>
+
+          <textarea
+            id="contact-message"
+            name="message"
+            value={message}
+            onChange={(e) => {
+              setMessage(e.target.value);
+              setIsTooShort(false);
+
+              if (error) {
+                setError("");
+              }
+            }}
+            onInvalid={handleInvalidMessage}
+            rows={4}
+            required
+            minLength={10}
+            maxLength={2000}
+            placeholder="Contanos qué hace tu negocio u organización, qué proyecto tenés en mente o qué te gustaría mejorar. No hace falta que tengas todo definido."
+            className="contact-field"
+          />
+
+          <p className="contact-count">{message.length}/2000</p>
+        </div>
+      </div>
+
+      <div className="contact-row contact-submit">
+        <div>
+          {error && (
+            <div className="contact-error">
+              <p role="alert" aria-live="assertive">
+                {error}
+              </p>
+              <a
+                href={whatsappMessage}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Enviar directamente por WhatsApp
+              </a>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
+            className="home-button"
+          >
+            {isSubmitting ? "Enviando..." : "Enviar consulta"}
+          </button>
+
+          <p className="contact-privacy">
+            La información enviada se utiliza únicamente para responder tu
+            consulta y evaluar el proyecto.
+          </p>
+        </div>
       </div>
     </form>
   );

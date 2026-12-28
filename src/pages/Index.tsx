@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { Reveal } from "@/components/Reveal";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
@@ -36,53 +35,19 @@ const Index = () => {
       <ServicesStack />
       <FeaturedProject />
 
-      {/* ── METODOLOGÍA / NUESTRO PROCESO ─────────────────────── */}
-      <Metodologia />
+      {/* Las secciones claras comparten un fondo continuo. */}
+      <div className="light-sections heytrama-visual-scope">
+        <Metodologia />
+        <Preguntas />
 
-      <Preguntas />
-
-      {/* ── CONTACTO ─────────────────────────────────────────────── */}
-      <section
-        className="relative home-section bg-[var(--heytrama-bone)] heytrama-visual-scope"
-        id="contacto"
-      >
-        {/* Fondos adaptativos */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none heytrama-decorative-background">
-          <div
-            className="w-full h-full bg-cover bg-center opacity-25 mix-blend-multiply blur-[15px] [mask-image:linear-gradient(to_bottom,transparent_0%,black_25%,black_100%)] md:hidden"
-            style={{ backgroundImage: "url('/contact-portrait.avif')" }}
-            aria-hidden="true"
-          />
-          <div
-            className="hidden w-full h-full bg-cover bg-center opacity-25 mix-blend-multiply blur-[15px] [mask-image:linear-gradient(to_bottom,transparent_0%,black_25%,black_100%)] md:block"
-            style={{ backgroundImage: "url('/contact-.avif')" }}
-            aria-hidden="true"
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto w-full max-w-[720px] px-6">
-          <Reveal>
-            <div className="mb-12 md:mb-20">
-              <span className="font-sans text-micro font-medium uppercase text-[var(--heytrama-charcoal)]">
-                CONTACTO
-              </span>
-              <h2 className="h-section mt-6 leading-tight font-normal">
-                Contanos qué necesitás resolver.
-              </h2>
-              <p className="mt-7 text-base leading-relaxed text-foreground/80">
-                Compartinos tu idea o el problema que querés solucionar.
-                Revisaremos la información para conocer mejor el proyecto y
-                definir cómo podemos ayudarte.
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={150}>
-            <ContactForm />
-          </Reveal>
-
-        </div>
-      </section>
+        <section
+          id="contacto"
+          aria-label="Contacto"
+          className="contact home-section heytrama-visual-scope"
+        >
+          <ContactForm />
+        </section>
+      </div>
 
       <Footer editorialHome />
     </div>

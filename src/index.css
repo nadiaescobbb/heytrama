@@ -53,15 +53,6 @@
   --heytrama-text-label: #A8A39A;
 }
 
-#contacto.heytrama-visual-scope > .heytrama-decorative-background {
-  display: none;
-}
-
-#contacto.heytrama-visual-scope input:not([type="radio"]),
-#contacto.heytrama-visual-scope textarea {
-  background-color: var(--heytrama-neutral-100);
-}
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
@@ -1571,11 +1562,16 @@ section.featured-project {
   }
 }
 
-/* ---------- Cómo trabajamos y Preguntas ---------- */
+/* ---------- Cómo trabajamos, Preguntas y Contacto ---------- */
 
 /* Se leen como un solo bloque: mismo margen, misma grilla, mismo fondo. */
+.light-sections {
+  background: var(--heytrama-bone);
+}
+
 .process,
-.questions {
+.questions,
+.contact {
   --gutter: 24px;
   --union: 68px;
 
@@ -1590,7 +1586,8 @@ section.process {
 }
 
 /* Al llegar desde el menú, el título queda a la altura de Cuore. */
-section.process {
+section.process,
+section.contact {
   scroll-margin-top: calc(-48px - var(--home-air));
 }
 
@@ -1598,7 +1595,8 @@ section.process {
   padding-inline: var(--gutter);
 }
 
-.process-header h2 {
+.process-header h2,
+.contact-intro h2 {
   font-size: 40px;
   font-weight: 400;
   line-height: 1.1;
@@ -1729,7 +1727,8 @@ section.process {
 
 @media (max-width: 359px) {
   .process,
-  .questions {
+  .questions,
+  .contact {
     --gutter: 20px;
   }
 
@@ -1744,14 +1743,16 @@ section.process {
 
 @media (min-width: 700px) {
   .process,
-  .questions {
+  .questions,
+  .contact {
     --gutter: 40px;
     --union: 96px;
 
     font-size: 19px;
   }
 
-  .process-header h2 {
+  .process-header h2,
+  .contact-intro h2 {
     font-size: 56px;
   }
 
@@ -1787,14 +1788,17 @@ section.process {
 
 @media (min-width: 1000px) {
   .process,
-  .questions {
+  .questions,
+  .contact {
     --gutter: min(6vw, 116px);
     --union: max(104px, 46px + 5.42vw);
     --piece-inset: max(42px, 3.6vw);
   }
 
   .process-strip,
-  .questions-grid {
+  .questions-grid,
+  .contact-row,
+  .contact-sent {
     display: grid;
     grid-template-columns: 1.65fr repeat(3, minmax(0, 1fr));
     column-gap: 3px;
@@ -1808,7 +1812,8 @@ section.process {
     gap: 40px;
   }
 
-  .process-header h2 {
+  .process-header h2,
+  .contact-intro h2 {
     font-size: clamp(52px, 4.45vw, 80px);
     line-height: 1.08;
     letter-spacing: -0.025em;
@@ -1976,8 +1981,11 @@ section.questions {
 }
 
 .questions button {
-  height: 58px;
   margin-top: 34px;
+}
+
+.home-button {
+  height: 58px;
   border-radius: 16px;
   padding-inline: 32px;
   background: var(--heytrama-charcoal);
@@ -1985,7 +1993,12 @@ section.questions {
   font-size: 19px;
 }
 
-.questions button:focus-visible {
+.home-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.home-button:focus-visible {
   outline: 2px solid var(--heytrama-charcoal);
   outline-offset: 4px;
 }
@@ -2062,5 +2075,388 @@ section.questions {
 @media (prefers-reduced-motion: reduce) {
   .questions-face svg > g {
     transition: none;
+  }
+}
+
+/* ---------- Contacto ---------- */
+
+.contact {
+  --face: 78px;
+  --row-gap: 44px;
+}
+
+.contact-row {
+  margin-inline: var(--gutter);
+}
+
+.contact-row + .contact-row {
+  margin-top: var(--row-gap);
+}
+
+.contact fieldset {
+  min-width: 0;
+}
+
+/* Flotante para que la leyenda pueda ocupar su columna de la grilla. */
+.contact legend {
+  float: left;
+  width: 100%;
+}
+
+.contact legend + div {
+  clear: both;
+}
+
+.contact-intro h2 {
+  text-wrap: balance;
+}
+
+.contact-intro p {
+  max-width: 440px;
+  margin-top: 15px;
+  text-wrap: pretty;
+}
+
+.contact-intro + .contact-row {
+  margin-top: 36px;
+}
+
+.contact-required {
+  margin-bottom: 24px;
+  color: var(--heytrama-neutral-600);
+  font-size: 15px;
+}
+
+.contact-asterisk {
+  font-family: 'Aventa', sans-serif;
+  letter-spacing: 0;
+}
+
+.contact-fields {
+  display: grid;
+  gap: 24px 16px;
+}
+
+.contact-fields label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.contact-field {
+  display: block;
+  width: 100%;
+  height: 56px;
+  border-radius: 14px;
+  padding-inline: 18px;
+  background: var(--heytrama-piece);
+  color: var(--heytrama-charcoal);
+  font-size: 17px;
+}
+
+.contact-field::placeholder {
+  color: var(--heytrama-charcoal);
+  opacity: 0.72;
+}
+
+.contact-field:focus-visible,
+.contact-option input:focus-visible + span,
+.contact-error a:focus-visible {
+  outline: 2px solid var(--heytrama-charcoal);
+  outline-offset: 3px;
+}
+
+/* El autocompletado conserva el gris del campo. */
+.contact-field:autofill {
+  box-shadow: inset 0 0 0 100px var(--heytrama-piece);
+  -webkit-text-fill-color: var(--heytrama-charcoal);
+}
+
+textarea.contact-field {
+  height: 196px;
+  padding-block: 16px;
+  line-height: 1.5;
+  resize: none;
+}
+
+.contact-question {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.contact-question .contact-asterisk {
+  font-size: 0.58em;
+  vertical-align: 0.25em;
+  line-height: 0;
+}
+
+.contact-groups {
+  display: grid;
+  gap: 20px;
+}
+
+.contact-groups p {
+  margin-bottom: 10px;
+  color: var(--heytrama-neutral-600);
+}
+
+.contact-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.contact-option {
+  position: relative;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.contact-option span {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 14px;
+  padding: 9px 16px;
+  background: var(--heytrama-piece);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.contact-option input:checked + span {
+  background: var(--heytrama-charcoal);
+  color: var(--heytrama-bone);
+}
+
+/* La pregunta deja libre el lugar de la cara. */
+.contact-message > label {
+  margin-bottom: 0;
+  padding: 0 calc(var(--face) + 32px) 30px 0;
+}
+
+.contact-message-field {
+  position: relative;
+}
+
+.contact-face {
+  position: absolute;
+  right: 20px;
+  bottom: 100%;
+  width: var(--face);
+  height: var(--face);
+  pointer-events: none;
+}
+
+.contact-face svg,
+.contact-sent-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.contact-count {
+  margin-top: 8px;
+  color: var(--heytrama-neutral-600);
+  font-size: 14px;
+  text-align: right;
+}
+
+.contact-row.contact-submit {
+  margin-top: 30px;
+}
+
+.contact-error {
+  margin: -12px 0 28px;
+}
+
+.contact-error a {
+  margin-top: 5px;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-privacy {
+  max-width: 30em;
+  margin-top: 20px;
+  color: var(--heytrama-neutral-600);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+.contact-sent {
+  margin-top: 36px;
+}
+
+.contact-sent h3 {
+  padding-inline: var(--gutter);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.contact-sent h3:focus {
+  outline: none;
+}
+
+.contact-sent-face {
+  --sent-face: 240px;
+
+  width: var(--sent-face);
+  height: var(--sent-face);
+  margin: 60px 0 0 calc(var(--sent-face) * -0.246);
+}
+
+@media (max-width: 359px) {
+  .contact {
+    --face: 56px;
+  }
+
+  .contact-face {
+    right: 12px;
+  }
+}
+
+@media (min-width: 700px) {
+  .contact {
+    --face: 96px;
+  }
+
+  .contact-intro + .contact-row,
+  .contact-sent {
+    margin-top: 47px;
+  }
+
+  .contact-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-fields > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .contact-fields label {
+    font-size: 19px;
+  }
+
+  .contact-question {
+    font-size: 36px;
+  }
+
+  .contact-face {
+    right: 36px;
+  }
+
+  .contact-sent {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+  }
+
+  .contact-sent h3 {
+    flex: 1;
+    min-width: 0;
+    padding: 0 40px 0 11vw;
+    font-size: 42px;
+  }
+
+  .contact-sent-face {
+    --sent-face: 45.4vw;
+
+    flex: none;
+    margin-top: 0;
+    margin-left: calc(var(--sent-face) * -0.298);
+  }
+}
+
+@media (min-width: 1000px) {
+  .contact {
+    --row-gap: clamp(64px, 5.55vw, 96px);
+    --intro-gap: clamp(53px, 4.75vw, 81px);
+  }
+
+  .contact-row {
+    margin-right: 0;
+  }
+
+  /* La segunda columna arranca en la línea del texto de «Estructurar». */
+  .contact-row > :last-child {
+    grid-column: 2 / -1;
+    min-width: 0;
+    margin-top: 0;
+    padding: 0 var(--gutter) 0 var(--piece-inset);
+  }
+
+  .contact-intro > p:last-child {
+    max-width: calc(44em + var(--piece-inset) + var(--gutter));
+    margin-top: 7px;
+    font-size: 21px;
+  }
+
+  .contact-intro + .contact-row {
+    margin-top: var(--intro-gap);
+  }
+
+  .contact-required {
+    margin-bottom: 0;
+  }
+
+  .contact-question {
+    margin-bottom: 0;
+    font-size: clamp(28px, 8px + 1.78vw, 42px);
+    line-height: 1.12;
+  }
+
+  .contact-option span {
+    padding-inline: 18px;
+    font-size: 17px;
+  }
+
+  textarea.contact-field {
+    height: 220px;
+  }
+
+  /* Lugar para la cara entre las opciones y el campo. */
+  .contact-row.contact-message {
+    margin-top: calc(var(--face) + max(16px, 4.4vw - 47px));
+  }
+
+  .contact-message > label {
+    padding: 0;
+  }
+
+  .contact-face {
+    right: calc(var(--gutter) + 36px);
+  }
+
+  .contact-sent {
+    display: grid;
+    align-items: start;
+    margin-top: var(--intro-gap);
+  }
+
+  .contact-sent h3 {
+    grid-row: 1;
+    grid-column: 2 / -1;
+    max-width: calc(11em + var(--piece-inset) + var(--gutter));
+    padding: 0 var(--gutter) 0 var(--piece-inset);
+    font-size: clamp(42px, 3.6vw, 60px);
+  }
+
+  .contact-sent-face {
+    --sent-face: 36vw;
+
+    grid-row: 1;
+    grid-column: 1;
+    min-width: 0;
+    margin-left: calc(var(--sent-face) * -0.29 - var(--gutter));
   }
 }
