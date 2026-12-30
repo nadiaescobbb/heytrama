@@ -41,17 +41,6 @@ export const projects: Project[] = [
   },
 ];
 
-export const homeProjects: Project[] = projects
-  .filter((project) => project.slug === "joyeria-cuore")
-  .map((project) => ({
-    ...project,
-    accent: "",
-    format: "Diseño y desarrollo web",
-    description:
-      "Un sitio web que organiza las distintas categorías del negocio, presenta sus productos y facilita las consultas de clientes.",
-    ctaLabel: "Ver proyecto",
-  }));
-
 export const WHATSAPP_BASE = "https://wa.me/5493625142700";
 
 export const waLink = (text: string) =>

@@ -260,22 +260,9 @@ html {
     backdrop-filter: blur(18px);
   }
 
-  .nav-menu-pill.nav-pill-dark {
-    --nav-surface: hsl(0 0% 0% / 0.4);
-    --nav-outline: hsl(0 0% 100% / 0.1);
-    border-color: hsl(0 0% 100% / 0.1);
-    background: hsl(0 0% 0% / 0.4);
-    color: hsl(60 11.1% 98.2%);
-  }
-
   .nav-puzzle-surface {
     --nav-surface: hsl(60 11.1% 98.2% / 0.94);
     --nav-outline: hsl(40 12% 88%);
-  }
-
-  .nav-puzzle-surface.nav-pill-dark {
-    --nav-surface: hsl(0 0% 0% / 0.4);
-    --nav-outline: hsl(0 0% 100% / 0.1);
   }
 
   .nav-brand-pill {
@@ -325,15 +312,6 @@ html {
     z-index: 1;
   }
 
-  .nav-brand-pill.nav-pill-dark .nav-brand-label {
-    color: hsl(60 11.1% 98.2%);
-  }
-
-  .nav-brand-pill.nav-pill-dark .nav-brand-label > svg {
-    --nav-surface: hsl(0 0% 0% / 0.4);
-    --nav-outline: hsl(0 0% 100% / 0.1);
-  }
-
   .nav-menu-pill {
     font-family: var(--font-mono);
     min-height: 52px;
@@ -362,15 +340,6 @@ html {
   .nav-menu-link:hover {
     background: hsl(var(--foreground) / 0.06);
     color: hsl(var(--foreground));
-  }
-
-  .nav-menu-link.nav-menu-link-dark {
-    color: hsl(60 11.1% 98.2% / 0.8);
-  }
-
-  .nav-menu-link.nav-menu-link-dark:hover {
-    background: hsl(60 11.1% 98.2% / 0.1);
-    color: hsl(60 11.1% 98.2%);
   }
 
   .nav-menu-cta {
@@ -425,10 +394,6 @@ html {
       backdrop-filter: none;
       padding: 0;
       color: hsl(var(--foreground));
-    }
-
-    .nav-menu-pill.nav-puzzle-surface.nav-pill-dark {
-      color: hsl(60 11.1% 98.2%);
     }
 
     .nav-puzzle-outline {

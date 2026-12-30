@@ -18,23 +18,15 @@ const HOME_LINKS = NAV_LINKS.map(({ label, to }) => ({
   to: to === "/proyectos" ? "/#proyectos" : to,
 }));
 
-const navPillBase = "rounded-full backdrop-blur-md border transition-colors";
+const navPillClasses =
+  "rounded-full backdrop-blur-md border transition-colors bg-white/90 border-black/5 text-foreground/80";
 
-interface PageNavProps {
-  variant?: "default" | "dark-transparent";
-}
-
-const PageNav = ({ variant = "default" }: PageNavProps) => {
+const PageNav = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const isHome = pathname === "/";
-  const isDark = variant === "dark-transparent" || pathname.startsWith("/proyectos");
-  const navPillDark = "bg-foreground/40 border-white/10 text-white";
-  const navPillLight = "bg-white/90 border-black/5 text-foreground/80";
-  const navPillClasses = `${navPillBase} ${isDark ? navPillDark : navPillLight}`;
-  const navLinkDark = isDark ? "nav-menu-link-dark" : "";
 
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -141,9 +133,7 @@ const PageNav = ({ variant = "default" }: PageNavProps) => {
         <div className="pointer-events-auto flex items-center gap-2">
           <Link
             to="/"
-            className={`nav-brand-pill static pointer-events-auto flex items-center ${
-              isDark ? "nav-pill-dark" : ""
-            }`}
+            className="nav-brand-pill static pointer-events-auto flex items-center"
             onClick={() => closeMenu()}
           >
             <Logo size={36} />
@@ -163,11 +153,7 @@ const PageNav = ({ variant = "default" }: PageNavProps) => {
               type="button"
               onClick={handleVolver}
               aria-label="Volver atrás"
-              className={`nav-volver-pill pointer-events-auto inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-[15px] md:text-sm shadow-sm backdrop-blur-md ${
-                isDark
-                  ? "border-white/20 bg-transparent text-white"
-                  : "border-black/10 bg-white/80 text-foreground"
-              }`}
+              className="nav-volver-pill pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white/80 px-3 py-2 text-[15px] text-foreground shadow-sm backdrop-blur-md md:text-sm"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Volver</span>
@@ -176,9 +162,7 @@ const PageNav = ({ variant = "default" }: PageNavProps) => {
         </div>
 
         <nav
-          className={`nav-menu-pill nav-puzzle-surface relative flex items-center pointer-events-auto ${navPillClasses} ${
-            isDark ? "nav-pill-dark" : ""
-          } ${isOpen ? "open" : ""}`}
+          className={`nav-menu-pill nav-puzzle-surface relative flex items-center pointer-events-auto ${navPillClasses} ${isOpen ? "open" : ""}`}
           aria-label="Navegación principal"
         >
           <svg
@@ -197,7 +181,7 @@ const PageNav = ({ variant = "default" }: PageNavProps) => {
                 <a
                   key={label}
                   href={to}
-                  className={`nav-menu-link ${navLinkDark}`}
+                  className="nav-menu-link"
                   onClick={(event) => handleHashClick(event, to)}
                 >
                   {label}
@@ -206,7 +190,7 @@ const PageNav = ({ variant = "default" }: PageNavProps) => {
                 <Link
                   key={label}
                   to={to}
-                  className={`nav-menu-link ${navLinkDark}`}
+                  className="nav-menu-link"
                   onClick={() => closeMenu()}
                 >
                   {label}
@@ -227,7 +211,7 @@ const PageNav = ({ variant = "default" }: PageNavProps) => {
             ref={toggleBtnRef}
             type="button"
             onClick={() => setIsOpen((open) => !open)}
-            className={`nav-mobile-toggle lg:hidden ${isDark ? "bg-foreground/40 text-white" : ""}`}
+            className="nav-mobile-toggle lg:hidden"
             aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
@@ -245,11 +229,7 @@ const PageNav = ({ variant = "default" }: PageNavProps) => {
             role="dialog"
             aria-modal="true"
             aria-label="Menú de navegación"
-            className={`mobile-nav-panel open pointer-events-auto fixed left-6 right-6 top-24 w-auto max-w-none rounded-[1.75rem] border p-6 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-2xl lg:hidden ${
-              isDark
-                ? "border-white/10 bg-foreground/95 text-white"
-                : "border-black/10 bg-white/95"
-            }`}
+            className="mobile-nav-panel open pointer-events-auto fixed left-6 right-6 top-24 w-auto max-w-none rounded-[1.75rem] border border-black/10 bg-white/95 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-2xl lg:hidden"
           >
             {NAV_LINKS.map(({ label, to, isHash }, index) =>
               isHash ? (
@@ -428,11 +408,11 @@ function HomeNav({ open, onOpenChange }: HomeNavProps) {
   );
 }
 
-type NavProps = PageNavProps | ({ variant: "home" } & HomeNavProps);
+type NavProps = { variant?: undefined } | ({ variant: "home" } & HomeNavProps);
 
 export const Nav = (props: NavProps) =>
   props.variant === "home" ? (
     <HomeNav open={props.open} onOpenChange={props.onOpenChange} />
   ) : (
-    <PageNav variant={props.variant} />
+    <PageNav />
   );
