@@ -75,7 +75,7 @@ export const ROUTE_SEO: Record<SeoRouteKey, RouteSeoConfig> = {
     path: "/proyectos",
     title: "Proyectos de diseño web y desarrollo | HeyTrama",
     description:
-      "Proyectos de diseño y desarrollo web, catálogos digitales y aplicaciones realizados por HeyTrama.",
+      "Mirá el sitio de Cuore, joyería y relojería en Río Grande: joyas, relojes, taller y compra de oro, con consultas por WhatsApp.",
     priority: "0.8",
     breadcrumbLabel: "Proyectos",
   },

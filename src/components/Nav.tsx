@@ -309,6 +309,8 @@ interface HomeNavProps {
 
 function HomeNav({ open, onOpenChange }: HomeNavProps) {
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const { pathname } = useLocation();
+  const links = pathname === "/" ? HOME_LINKS : NAV_LINKS;
 
   useEffect(() => {
     if (!open) return;
@@ -361,8 +363,13 @@ function HomeNav({ open, onOpenChange }: HomeNavProps) {
                 <PuzzlePiece width={556} right="socket" className={LIGHT_PIECE} />
               </span>
               <div className="relative flex h-full items-center justify-between">
-                {HOME_LINKS.map(({ label, to }) => (
-                  <Link key={to} to={to} className="nav-home-link">
+                {links.map(({ label, to }) => (
+                  <Link
+                    key={to}
+                    to={to}
+                    aria-current={to === pathname ? "page" : undefined}
+                    className="nav-home-link"
+                  >
                     {label}
                   </Link>
                 ))}
@@ -400,10 +407,11 @@ function HomeNav({ open, onOpenChange }: HomeNavProps) {
           <div id="home-menu" className="nav-home-menu">
             <div className="min-h-0 overflow-hidden">
               <ul className="nav-home-list font-heading">
-                {HOME_LINKS.map(({ label, to }) => (
+                {links.map(({ label, to }) => (
                   <li key={to}>
                     <Link
                       to={to}
+                      aria-current={to === pathname ? "page" : undefined}
                       onClick={() => onOpenChange(false)}
                       className="nav-home-link block py-[11px]"
                     >

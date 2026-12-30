@@ -92,6 +92,29 @@ export function Tongue() {
   );
 }
 
+/**
+ * Lengua grande, para unir dos bloques. El tamaño se define en CSS con `scale`:
+ * el trazo no escala, así la separación es siempre de 3px.
+ */
+export function LargeTongue({ className }: { className: string }) {
+  return (
+    <svg aria-hidden="true" width="1" height="1" className={className}>
+      <g>
+        <path
+          d={TONGUE}
+          strokeWidth="6"
+          vectorEffect="non-scaling-stroke"
+          className="fill-[var(--heytrama-bone)] stroke-[var(--heytrama-bone)]"
+        />
+        <path
+          d={`${TONGUE}M-0.4 -12V12H0V24H8V-24H0V-12Z`}
+          className="fill-[var(--heytrama-charcoal)]"
+        />
+      </g>
+    </svg>
+  );
+}
+
 export function Socket() {
   return <path d={SOCKET} className="fill-[var(--heytrama-charcoal)]" />;
 }

@@ -1,25 +1,51 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, useReducedMotion } from "motion/react";
+import { Link } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
-import { ProjectCard } from "@/components/ProjectCard";
-import { Reveal } from "@/components/Reveal";
-import { projects, waLink } from "@/data/projects";
+import { LargeTongue, Socket, Tongue } from "@/components/PuzzlePiece";
 import { buildStructuredData, ROUTE_SEO, setSeo } from "@/lib/seo";
 
-const CATEGORIES = [
-  "TODOS",
-  "SITIOS WEB",
-  "LANDING PAGES",
-  "REDISEÑO UX/UI",
-  "FRONTEND",
-  "WEB APPS",
-  "MVPS",
-];
+const CUORE_URL = "https://www.cuorejoyeriayrelojeria.com/";
+
+interface ShotProps {
+  name: string;
+  alt: string;
+  /** Desde este ancho entra la captura de escritorio. */
+  desktopFrom?: number;
+  /** `false` si la misma captura sirve para tablet y escritorio. */
+  tablet?: boolean;
+  eager?: boolean;
+}
+
+const Shot = ({
+  name,
+  alt,
+  desktopFrom = 1200,
+  tablet = true,
+  eager = false,
+}: ShotProps) => (
+  <picture className={`project-shot project-shot-${name}`}>
+    <source
+      media={`(min-width: ${tablet ? desktopFrom : 700}px)`}
+      srcSet={`/assets/cuore-${name}.webp`}
+    />
+    {tablet && (
+      <source
+        media="(min-width: 700px)"
+        srcSet={`/assets/cuore-${name}-tablet.webp`}
+      />
+    )}
+    <img
+      src={`/assets/cuore-${name}-celular.webp`}
+      alt={alt}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  </picture>
+);
 
 export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState("TODOS");
-  const shouldReduceMotion = useReducedMotion();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const seo = ROUTE_SEO["/proyectos"];
@@ -31,154 +57,120 @@ export default function Projects() {
     });
   }, []);
 
-  const normalizedFilter = activeFilter.toLowerCase();
-
-  const filteredProjects =
-    activeFilter === "TODOS"
-      ? projects
-      : projects.filter((project) => {
-          const matchesCategory = project.category
-            .toLowerCase()
-            .includes(normalizedFilter);
-
-          const matchesTag = project.tags.some(
-            (tag) => tag.toLowerCase() === normalizedFilter,
-          );
-
-          return matchesCategory || matchesTag;
-        });
-
-  const resultsAnnouncement =
-    filteredProjects.length === 0
-      ? "No se encontraron proyectos"
-      : filteredProjects.length === 1
-        ? "Se encontró 1 proyecto"
-        : `Se encontraron ${filteredProjects.length} proyectos`;
-
   return (
-    <div className="relative min-h-screen bg-foreground text-white selection:bg-[hsl(var(--accent))] selection:text-white overflow-x-hidden">
-      <Nav variant="dark-transparent" />
+    <div className="projects-page heytrama-visual-scope">
+      <Nav variant="home" open={menuOpen} onOpenChange={setMenuOpen} />
 
-      {/* Hero con video de fondo */}
-      <section className="relative isolate flex min-h-[58vh] flex-col items-center justify-center overflow-hidden bg-foreground px-6 pb-10 pt-28 md:min-h-[72vh]">
-        {!shouldReduceMotion && (
-          <video
-            className="absolute inset-0 z-0 h-full w-full object-cover grayscale"
-            src="/videos/banner-proyectos.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
-          />
-        )}
+      <main>
+        <h1 className="projects-title font-heading">Proyectos</h1>
 
-        <div
-          className="pointer-events-none absolute inset-0 z-[1] bg-foreground/65"
-          aria-hidden="true"
-        />
+        <section aria-labelledby="cuore" className="project-case">
+          <div className="project-case-intro">
+            <h2 id="cuore" className="font-heading">
+              Cuore
+            </h2>
+            <div>
+              <p>Joyería y relojería en Río Grande</p>
+              <p>
+                El sitio reúne la joyería, la relojería, el taller y la compra
+                de oro. Cada pieza se consulta por WhatsApp.
+              </p>
+            </div>
+          </div>
 
-        <div className="relative z-10 px-6 text-center">
-          <Reveal>
-            <h1 className="font-heading text-[clamp(4rem,9.5vw,10rem)] font-normal uppercase leading-[0.9] tracking-tight text-white">
-              PROYECTOS
-            </h1>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Proyectos y filtros */}
-      <section
-        className="projects"
-        aria-label="Proyectos de HeyTrama"
-        style={{ backgroundColor: "hsl(var(--foreground))" }}
-      >
-        <div
-          className="projects-selectors relative z-10 !mb-0 flex flex-wrap gap-2.5 bg-foreground px-6 pb-12 pt-6 md:px-12 lg:px-16"
-          role="group"
-          aria-label="Filtrar proyectos"
-          data-fade-in-item
-        >
-          {CATEGORIES.map((category) => {
-            const isActive = activeFilter === category;
-
-            return (
-              <button
-                key={category}
-                type="button"
-                data-theme="clear"
-                data-filter-target={category.toLowerCase()}
-                data-filter-status={isActive ? "active" : "not-active"}
-                onClick={() => setActiveFilter(category)}
-                className={`rounded-full border px-5 py-2.5 text-[15px] md:text-sm uppercase tracking-[0.01em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background ${
-                  isActive
-                    ? "--is-active bg-white border-white text-foreground"
-                    : "bg-foreground border-white/15 text-white/60 hover:border-white/30 hover:bg-white/10 hover:text-white"
-                }`}
-                aria-pressed={isActive}
+          <div className="project-main">
+            <Shot
+              name="joyeria"
+              alt="Página de joyería del sitio de Cuore, con joyas y filtros por tipo de pieza"
+              desktopFrom={1000}
+              eager
+            />
+            <a
+              href={CUORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-visit font-heading"
+            >
+              <svg
+                aria-hidden="true"
+                width="1"
+                height="1"
+                className="project-visit-tongue"
               >
-                <span
-                  className="btn__text"
-                  data-active={isActive}
-                  translate="no"
-                >
-                  {category}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                <g>
+                  <Socket />
+                  <Tongue />
+                </g>
+              </svg>
+              Visitar el sitio
+            </a>
+          </div>
 
-        <p className="sr-only" role="status">
-          {resultsAnnouncement}
-        </p>
+          <div className="project-watches">
+            <Shot
+              name="relojeria"
+              alt="Relojes Casio en el sitio de Cuore, cada uno con su enlace para consultar"
+            />
+            <div className="project-note">
+              <h3 className="font-heading">Relojería</h3>
+              <p>
+                Los Casio están ordenados por línea y cada reloj tiene su
+                propia consulta.
+              </p>
+            </div>
+          </div>
 
-        <div className="grid grid-cols-1 gap-8 px-6 md:grid-cols-2 md:px-12 lg:gap-10">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                index={index}
+          <div className="project-pair">
+            <div className="project-workshop">
+              <Shot
+                name="taller"
+                alt="Página del taller de joyería en el sitio de Cuore"
               />
-            ))}
-          </AnimatePresence>
+              <div className="project-note">
+                <h3 className="font-heading">Taller</h3>
+                <p>
+                  Arreglar una joya, hacer una nueva o cambiar la pila del
+                  reloj.
+                </p>
+              </div>
+            </div>
+
+            <div className="project-gold">
+              <Shot
+                name="oro"
+                alt="Página de compra de oro de Cuore en un celular"
+                tablet={false}
+              />
+              <div className="project-note">
+                <h3 className="font-heading">Compra de oro</h3>
+                <p>Qué piezas compran, cómo las tasan y cuándo pagan.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="projects-join">
+          <section aria-labelledby="entrea" className="projects-current">
+            <h2 id="entrea" className="font-heading">
+              Entrea
+            </h2>
+            <div>
+              <p className="font-heading">Agenda de actividades gratis</p>
+              <p>En desarrollo</p>
+            </div>
+            <LargeTongue className="projects-tongue" />
+          </section>
+
+          <section aria-labelledby="tu-proyecto" className="projects-next">
+            <h2 id="tu-proyecto" className="font-heading">
+              Acá entra el tuyo
+            </h2>
+            <Link to="/#contacto" className="home-button">
+              Contar mi proyecto
+            </Link>
+          </section>
         </div>
-
-        {filteredProjects.length === 0 && (
-          <p className="py-16 text-center font-sans text-[15px] md:text-sm text-white/70">
-            No hay proyectos en esta categoría por el momento.
-          </p>
-        )}
-      </section>
-
-      {/* Cierre y contacto */}
-      <section className="relative flex min-h-[60vh] flex-col items-center justify-center overflow-hidden bg-foreground px-6 py-24 md:py-32">
-        <div className="relative z-10 flex max-w-5xl flex-col items-center text-center">
-          <h2 className="font-heading text-[clamp(3rem,8vw,7rem)] font-normal leading-[0.9] tracking-tighter text-white">
-            ¿Tenés una idea que
-            <br />
-            <span className="font-heading font-light italic">
-              merece existir?
-            </span>
-          </h2>
-
-          <p className="mt-8 max-w-2xl text-[15px] md:text-sm leading-[1.6] tracking-normal text-white/70 md:text-lg">
-            Diseñamos y desarrollamos sitios web, aplicaciones y software a
-            medida. Contanos tu proyecto.
-          </p>
-
-          <a
-            href={waLink("Hola, vi HeyTrama y quiero contarles sobre mi proyecto.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-10 inline-flex items-center gap-2 rounded-full border border-white bg-white px-8 py-4 text-[15px] md:text-sm font-medium uppercase tracking-[0.01em] text-foreground transition-colors duration-200 hover:bg-foreground hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background"
-          >
-            <span>Hablemos</span>
-          </a>
-        </div>
-      </section>
+      </main>
 
       <Footer />
     </div>
