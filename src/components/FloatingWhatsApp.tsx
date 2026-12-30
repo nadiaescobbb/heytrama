@@ -1,14 +1,35 @@
 
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { waLink } from "@/data/projects";
 
 export function FloatingWhatsApp() {
+  const { pathname } = useLocation();
+  const [atFooter, setAtFooter] = useState(false);
+
+  // El pie ya ofrece WhatsApp: ahí el botón se oculta para no taparlo.
+  useEffect(() => {
+    setAtFooter(false);
+
+    const footer = document.querySelector("footer");
+    if (!footer || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) =>
+      setAtFooter(entry.isIntersecting),
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [pathname]);
+
   return (
     <a
       href={waLink("Hola, quiero conversar sobre un proyecto.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-whatsapp text-white rounded-full shadow-lg hover:bg-whatsapp-hover transition-colors duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-whatsapp/40"
+      className={`fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-whatsapp text-white rounded-full shadow-lg hover:bg-whatsapp-hover transition-[background-color,opacity,visibility] duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-whatsapp/40 ${
+        atFooter ? "invisible opacity-0" : ""
+      }`}
     >
       <svg
         className="w-7 h-7 fill-current"
