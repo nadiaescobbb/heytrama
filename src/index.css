@@ -600,7 +600,7 @@ html {
   white-space: nowrap;
 }
 
-.nav-home-link:is(:hover, [aria-current="page"]) {
+.nav-home-link[aria-current="page"] {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
@@ -731,12 +731,6 @@ html {
   padding: 15px 26px;
   color: var(--heytrama-bone);
   font-size: 18px;
-}
-
-.hero-cta:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
 }
 
 .hero-cta:focus-visible {
@@ -1137,12 +1131,6 @@ section.services {
     padding-left: 24px;
     color: var(--heytrama-text-label);
     font-size: 17px;
-  }
-
-  .services-group h3 a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 6px;
   }
 
   .services-row {
@@ -2385,12 +2373,6 @@ textarea.contact-field {
   letter-spacing: -0.015em;
 }
 
-.project-visit:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-}
-
 .project-visit-tongue {
   position: absolute;
   top: -3px;
@@ -2506,12 +2488,6 @@ textarea.contact-field {
   display: inline-flex;
   align-items: center;
   margin-top: 36px;
-}
-
-.projects-next .home-button:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
 }
 
 @media (max-width: 359px) {
@@ -2858,12 +2834,6 @@ textarea.contact-field {
   align-items: center;
 }
 
-.service-page main :is(.home-button, .service-closing a):hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-}
-
 .service-closing {
   background: var(--heytrama-piece);
   padding: 96px var(--gutter) 72px;
@@ -2889,10 +2859,6 @@ textarea.contact-field {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
-}
-
-.service-closing p a:hover {
-  text-decoration-thickness: 2px;
 }
 
 /* Diseño web */
@@ -3131,12 +3097,6 @@ textarea.contact-field {
   padding-inline: 10px;
   font-size: 16px;
   white-space: nowrap;
-}
-
-.software-trades button:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
 }
 
 .software-trades button[aria-pressed="true"] {
@@ -3682,12 +3642,6 @@ textarea.contact-field {
   color: var(--heytrama-bone);
   font-size: 17px;
   line-height: 1.5;
-}
-
-.site-footer :is(a, button):hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
 }
 
 .site-footer :focus-visible {

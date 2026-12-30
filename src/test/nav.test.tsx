@@ -30,4 +30,37 @@ describe("Nav", () => {
     renderNav();
     expect(screen.getAllByText("Contar mi proyecto").length).toBeGreaterThan(0);
   });
+
+  it("opens the projects page from home", () => {
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <Nav variant="home" open={false} onOpenChange={() => undefined} />
+      </MemoryRouter>
+    );
+
+    screen
+      .getAllByRole("link", { name: "Proyectos" })
+      .forEach((link) => expect(link).toHaveAttribute("href", "/proyectos"));
+  });
+
+  it("links straight to each service and marks the current one", () => {
+    render(
+      <MemoryRouter initialEntries={["/software-aplicaciones"]}>
+        <Nav variant="home" open={false} onOpenChange={() => undefined} />
+      </MemoryRouter>
+    );
+
+    const web = screen.getAllByRole("link", { name: "Diseño web" });
+    const software = screen.getAllByRole("link", { name: "Software" });
+
+    web.forEach((link) => {
+      expect(link).toHaveAttribute("href", "/diseno-desarrollo-web");
+      expect(link).not.toHaveAttribute("aria-current");
+    });
+    software.forEach((link) => {
+      expect(link).toHaveAttribute("href", "/software-aplicaciones");
+      expect(link).toHaveAttribute("aria-current", "page");
+    });
+    expect(screen.queryByRole("link", { name: "Servicios" })).not.toBeInTheDocument();
+  });
 });

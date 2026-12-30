@@ -15,7 +15,6 @@ export interface Area {
   id: AreaId;
   name: string;
   shortName: string;
-  to: string;
   services: Service[];
 }
 
@@ -24,7 +23,6 @@ export const SERVICE_AREAS: Area[] = [
     id: "web",
     name: "Diseño y desarrollo web",
     shortName: "Sitios web",
-    to: "/diseno-desarrollo-web",
     services: [
       {
         need: "Todavía no tenés sitio",
@@ -70,7 +68,6 @@ export const SERVICE_AREAS: Area[] = [
     id: "software",
     name: "Software y aplicaciones",
     shortName: "Apps y software",
-    to: "/software-aplicaciones",
     services: [
       {
         need: "Querés que tus clientes lo hagan solos",

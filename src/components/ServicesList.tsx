@@ -1,5 +1,4 @@
 import { useRef, useState, type CSSProperties } from "react";
-import { Link } from "react-router-dom";
 import { Socket, Tongue } from "@/components/PuzzlePiece";
 import { ServiceCase } from "@/components/ServiceCase";
 import { SERVICE_AREAS } from "@/data/services";
@@ -45,9 +44,7 @@ export function ServicesList() {
       <div>
         {SERVICE_AREAS.map((area) => (
           <div key={area.id} className="services-group">
-            <h3>
-              <Link to={area.to}>{area.name}</Link>
-            </h3>
+            <h3>{area.name}</h3>
             {area.services.map((item) => {
               index += 1;
               const i = index;

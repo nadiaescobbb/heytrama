@@ -6,17 +6,11 @@ import { Logo } from "./Logo";
 import { FlexiblePuzzlePiece, PuzzlePiece } from "./PuzzlePiece";
 
 const NAV_LINKS = [
+  { label: "Diseño web", to: "/diseno-desarrollo-web", isHash: false },
+  { label: "Software", to: "/software-aplicaciones", isHash: false },
   { label: "Proyectos", to: "/proyectos", isHash: false },
-  { label: "Servicios", to: "/#servicios", isHash: true },
   { label: "Cómo trabajamos", to: "/#proceso", isHash: true },
-  { label: "Preguntas", to: "/#preguntas", isHash: true },
 ] as const;
-
-/** En la home, "Proyectos" baja a la sección en lugar de cambiar de página. */
-const HOME_LINKS = NAV_LINKS.map(({ label, to }) => ({
-  label,
-  to: to === "/proyectos" ? "/#proyectos" : to,
-}));
 
 const navPillClasses =
   "rounded-full backdrop-blur-md border transition-colors bg-white/90 border-black/5 text-foreground/80";
@@ -294,7 +288,6 @@ interface HomeNavProps {
 function HomeNav({ open, onOpenChange, tone = "bone" }: HomeNavProps) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
-  const links = pathname === "/" ? HOME_LINKS : NAV_LINKS;
 
   useEffect(() => {
     if (!open) return;
@@ -347,7 +340,7 @@ function HomeNav({ open, onOpenChange, tone = "bone" }: HomeNavProps) {
                 <PuzzlePiece width={556} right="socket" className={LIGHT_PIECE} />
               </span>
               <div className="relative flex h-full items-center justify-between">
-                {links.map(({ label, to }) => (
+                {NAV_LINKS.map(({ label, to }) => (
                   <Link
                     key={to}
                     to={to}
@@ -391,7 +384,7 @@ function HomeNav({ open, onOpenChange, tone = "bone" }: HomeNavProps) {
           <div id="home-menu" className="nav-home-menu">
             <div className="min-h-0 overflow-hidden">
               <ul className="nav-home-list font-heading">
-                {links.map(({ label, to }) => (
+                {NAV_LINKS.map(({ label, to }) => (
                   <li key={to}>
                     <Link
                       to={to}
