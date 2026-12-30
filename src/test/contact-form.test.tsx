@@ -56,14 +56,18 @@ describe("ContactForm", () => {
     fireEvent.submit(form);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(
-      await screen.findByText(
-        "Recibimos tu consulta. Gracias por contarnos sobre tu proyecto.",
-      ),
+      await screen.findByRole("heading", { name: "Recibimos tu consulta" }),
     ).toHaveFocus();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Contanos qué necesitás resolver" }),
+      screen.getByText("Gracias, Nadia. Te respondemos a nadia@example.com."),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText("Necesito presentar mi negocio en internet."),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("img", { name: /Mascota/ }),
+    ).not.toBeInTheDocument();
 
     const request = fetchMock.mock.calls[0]?.[1];
     expect(request).toBeDefined();

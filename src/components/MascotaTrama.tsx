@@ -1,11 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react'
 
 import { BotEngine, type BotFrame, type Look } from '@/bot/engine'
-import { EXPRESSION_BY_ID, type BotExpression } from '@/bot/expressions'
+import { EXPRESSION_BY_ID } from '@/bot/expressions'
 import { RAYON } from '@/bot/repere'
 import { DEFAULT_SHAPE, SHAPE_BY_ID } from '@/bot/skins'
 
-type Mirada = 'reposo' | 'campo' | 'duda' | 'contenta'
+type Mirada = 'reposo' | 'campo' | 'duda'
 
 interface MascotaTramaProps {
   size?: number
@@ -13,7 +13,6 @@ interface MascotaTramaProps {
    * `reposo`: solo el idle.
    * `campo`: mira hacia abajo a la izquierda, al campo sobre el que está apoyada.
    * `duda`: igual que `campo`, con un ojo entrecerrado.
-   * `contenta`: ojos sonrientes, mirando a su derecha.
    */
   mirada?: Mirada
 }
@@ -29,19 +28,8 @@ const FIELD_LOOK: Look = { yaw: -22, pitch: -24, mix: 1, spin: 0, wander: 1 }
 
 const DOUBT = EXPRESSION_BY_ID.get('mefiant') ?? NEUTRAL
 
-/** Los ojos se abren hacia abajo: con la inclinación al revés parece enojada. */
-const HAPPY: BotExpression = {
-  id: 'heureux',
-  gaze: { yaw: 15, pitch: 4, roll: -4 },
-  split: 17,
-  eyes: [
-    { w: 0.28, h: 0.16, tilt: -13, open: 1 },
-    { w: 0.28, h: 0.16, tilt: 13, open: 1 }
-  ]
-}
-
 const expressionFor = (mirada: Mirada) =>
-  mirada === 'duda' ? DOUBT : mirada === 'contenta' ? HAPPY : NEUTRAL
+  mirada === 'duda' ? DOUBT : NEUTRAL
 
 const looksAtField = (mirada: Mirada) => mirada === 'campo' || mirada === 'duda'
 

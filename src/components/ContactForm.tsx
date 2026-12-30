@@ -207,16 +207,16 @@ export const ContactForm = () => {
 
   if (sent) {
     return (
-      <div>
-        {intro}
-
-        <div className="contact-sent">
-          <h3 ref={confirmationRef} tabIndex={-1} className="font-heading">
-            Recibimos tu consulta. Gracias por contarnos sobre tu proyecto.
-          </h3>
-          <div className="contact-sent-face" aria-hidden="true">
-            <MascotaTrama mirada="contenta" />
-          </div>
+      <div className="contact-row contact-sent">
+        <h2 ref={confirmationRef} tabIndex={-1} className="font-heading">
+          Recibimos tu consulta
+        </h2>
+        <div>
+          <p>
+            Gracias, {name.trim().split(/\s+/)[0]}. Te respondemos a{" "}
+            {email.trim()}.
+          </p>
+          <p className="contact-sent-message">{message.trim()}</p>
         </div>
       </div>
     );
