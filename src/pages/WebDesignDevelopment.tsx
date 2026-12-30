@@ -344,7 +344,7 @@ export default function WebDesignDevelopment() {
         </section>
       </main>
 
-      <Footer showIntro={false} />
+      <Footer />
     </div>
   );
 }

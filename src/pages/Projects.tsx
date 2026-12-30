@@ -180,7 +180,7 @@ export default function Projects() {
         </div>
       </section>
 
-      <Footer showIntro={false} />
+      <Footer />
     </div>
   );
 }

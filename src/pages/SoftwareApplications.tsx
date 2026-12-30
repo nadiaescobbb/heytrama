@@ -288,7 +288,7 @@ export default function SoftwareApplications() {
         </section>
       </main>
 
-      <Footer showIntro={false} />
+      <Footer />
     </div>
   );
 }

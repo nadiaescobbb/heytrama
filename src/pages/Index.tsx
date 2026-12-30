@@ -49,7 +49,7 @@ const Index = () => {
         </section>
       </div>
 
-      <Footer editorialHome />
+      <Footer />
     </div>
   );
 };
