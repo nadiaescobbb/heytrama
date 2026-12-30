@@ -50,7 +50,7 @@ El formulario de contacto envía consultas reales también en desarrollo. Para p
 | `src/bot` | Motor de la cara animada |
 | `src/test` | Tests del sitio |
 | `scripts` | Prerender |
-| `public` | Imágenes, video y tipografías |
+| `public` | Imágenes y tipografías |
 
 ## Rutas
 
