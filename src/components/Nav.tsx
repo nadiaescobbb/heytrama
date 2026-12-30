@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, Menu, X } from "lucide-react";
+import { BrandMark } from "./BrandMark";
 import { Logo } from "./Logo";
 import { FlexiblePuzzlePiece, PuzzlePiece } from "./PuzzlePiece";
 
@@ -301,24 +302,6 @@ const PageNav = ({ variant = "default" }: PageNavProps) => {
 const INK_PIECE = "fill-[var(--heytrama-charcoal)]";
 const LIGHT_PIECE = "fill-[var(--heytrama-piece)]";
 
-function HomeMark() {
-  return (
-    <span className="relative grid h-[52px] w-[52px] flex-none place-items-center">
-      <PuzzlePiece width={52} right="tongue" className={INK_PIECE} />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 32 32"
-        className="relative h-11 w-11 fill-[var(--heytrama-bone)]"
-      >
-        <g transform="rotate(28 16 16)">
-          <rect x="8.6" y="9.5" width="6.4" height="13.5" rx="3.2" />
-          <rect x="17" y="7" width="6.4" height="13.5" rx="3.2" />
-        </g>
-      </svg>
-    </span>
-  );
-}
-
 interface HomeNavProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -357,7 +340,7 @@ function HomeNav({ open, onOpenChange }: HomeNavProps) {
             aria-label="heytrama, inicio"
             className="flex flex-1 gap-[3px] nav-wide:flex-none"
           >
-            <HomeMark />
+            <BrandMark />
             <span className="relative flex h-[52px] flex-1 items-center pl-8 text-[19px] max-[359px]:pl-[25px] max-[359px]:text-[17px] nav-wide:w-[138px] nav-wide:flex-none nav-wide:text-lg">
               <span className="nav-wide:hidden">
                 <FlexiblePuzzlePiece className={LIGHT_PIECE} />
