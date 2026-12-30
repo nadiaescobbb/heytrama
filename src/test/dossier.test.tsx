@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import App from "@/App";
 
@@ -37,7 +37,7 @@ describe("App routes", () => {
     expect(
       await screen.findByRole("heading", {
         level: 1,
-        name: /Sitios web claros para presentar tu negocio/i,
+        name: /Un sitio del tamaño de tu negocio/i,
       })
     ).toBeInTheDocument();
   });
@@ -52,8 +52,45 @@ describe("App routes", () => {
     expect(
       await screen.findByRole("heading", {
         level: 1,
-        name: /Aplicaciones web y software a medida/i,
+        name: /Que el sistema hable como tu equipo/i,
       })
     ).toBeInTheDocument();
+  });
+
+  it("changes the example words when another trade is chosen", async () => {
+    render(
+      <MemoryRouter initialEntries={["/software-aplicaciones"]}>
+        <App />
+      </MemoryRouter>
+    );
+
+    const vet = await screen.findByRole("button", { name: "Veterinaria" });
+    expect(screen.getByText("Entró un auto.")).toBeInTheDocument();
+    expect(vet).toHaveAttribute("aria-pressed", "false");
+
+    fireEvent.click(vet);
+
+    expect(vet).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Llegó Milo.")).toBeInTheDocument();
+    expect(screen.queryByText("Entró un auto.")).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["/diseno-desarrollo-web", /páginas web en Argentina/i, "/software-aplicaciones"],
+    ["/software-aplicaciones", /software a medida.*en Argentina/i, "/diseno-desarrollo-web"],
+  ])("keeps %s readable for search engines", async (path, service, sibling) => {
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText(service)).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(
+      screen
+        .getAllByRole("link")
+        .some((link) => link.getAttribute("href") === sibling),
+    ).toBe(true);
   });
 });

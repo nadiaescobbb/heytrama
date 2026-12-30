@@ -279,15 +279,19 @@ const PageNav = () => {
   );
 };
 
-const INK_PIECE = "fill-[var(--heytrama-charcoal)]";
-const LIGHT_PIECE = "fill-[var(--heytrama-piece)]";
+const INK_PIECE = "fill-[var(--nav-strong)]";
+const LIGHT_PIECE = "fill-[var(--nav-soft)]";
+
+/** Fondo sobre el que se apoya el menú. */
+type NavTone = "bone" | "piece" | "ink";
 
 interface HomeNavProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  tone?: NavTone;
 }
 
-function HomeNav({ open, onOpenChange }: HomeNavProps) {
+function HomeNav({ open, onOpenChange, tone = "bone" }: HomeNavProps) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
   const links = pathname === "/" ? HOME_LINKS : NAV_LINKS;
@@ -312,17 +316,17 @@ function HomeNav({ open, onOpenChange }: HomeNavProps) {
         tabIndex={-1}
         aria-hidden="true"
         onClick={() => onOpenChange(false)}
-        className={`nav-home-veil ${open ? "is-open" : ""}`}
+        className={`nav-home-veil nav-tone-${tone} ${open ? "is-open" : ""}`}
       />
 
-      <header className="nav-home">
+      <header className={`nav-home nav-tone-${tone}`}>
         <nav aria-label="Navegación principal" className="nav-home-row">
           <Link
             to="/"
             aria-label="heytrama, inicio"
             className="flex flex-1 gap-[3px] nav-wide:flex-none"
           >
-            <BrandMark />
+            <BrandMark inverted={tone === "ink"} />
             <span className="relative flex h-[52px] flex-1 items-center pl-8 text-[19px] max-[359px]:pl-[25px] max-[359px]:text-[17px] nav-wide:w-[138px] nav-wide:flex-none nav-wide:text-lg">
               <span className="nav-wide:hidden">
                 <FlexiblePuzzlePiece className={LIGHT_PIECE} />
@@ -357,7 +361,7 @@ function HomeNav({ open, onOpenChange }: HomeNavProps) {
             </div>
             <Link
               to="/#contacto"
-              className="nav-home-link relative grid h-[52px] w-[186px] place-items-center text-[var(--heytrama-bone)]"
+              className="nav-home-link relative grid h-[52px] w-[186px] place-items-center text-[var(--nav-on-strong)]"
             >
               <PuzzlePiece width={186} left="tongue" className={INK_PIECE} />
               <span className="relative">Contar mi proyecto</span>
@@ -370,7 +374,7 @@ function HomeNav({ open, onOpenChange }: HomeNavProps) {
             aria-expanded={open}
             aria-controls="home-menu"
             onClick={() => onOpenChange(!open)}
-            className="relative h-[52px] w-28 flex-none text-[17px] max-[359px]:w-24 text-[var(--heytrama-bone)] nav-wide:hidden"
+            className="relative h-[52px] w-28 flex-none text-[17px] max-[359px]:w-24 text-[var(--nav-on-strong)] nav-wide:hidden"
           >
             <span className="max-[359px]:hidden">
               <PuzzlePiece width={112} left="tongue" className={INK_PIECE} />
@@ -412,7 +416,11 @@ type NavProps = { variant?: undefined } | ({ variant: "home" } & HomeNavProps);
 
 export const Nav = (props: NavProps) =>
   props.variant === "home" ? (
-    <HomeNav open={props.open} onOpenChange={props.onOpenChange} />
+    <HomeNav
+      open={props.open}
+      onOpenChange={props.onOpenChange}
+      tone={props.tone}
+    />
   ) : (
     <PageNav />
   );

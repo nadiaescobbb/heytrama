@@ -67,7 +67,7 @@ export function FlexiblePuzzlePiece({ className }: { className: string }) {
           d={`M60 0V${HEIGHT}H16A16 16 0 0 1 0 36${leftEdge("socket")}L0 16A16 16 0 0 1 16 0Z`}
         />
       </svg>
-      <span className="absolute inset-y-0 left-[59px] right-[59px] bg-[var(--heytrama-piece)]" />
+      <span className="absolute inset-y-0 left-[59px] right-[59px] bg-[var(--nav-soft)]" />
       <svg width="60" height={HEIGHT} className="absolute right-0 top-0">
         <path
           d={`M0 0H44A16 16 0 0 1 60 16${rightEdge(60, "socket")}L60 36A16 16 0 0 1 44 ${HEIGHT}H0Z`}
